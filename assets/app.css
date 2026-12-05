@@ -423,17 +423,6 @@ hr {
   color: var(--ink);
 }
 
-.hero-note {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  line-height: 1.85;
-  color: #7c8991;
-  margin: 0;
-  max-width: 640px;
-}
-
-.hero-note strong { color: #a9b4b6; font-weight: 500; }
-
 .hero + hr {
   display: none;
 }
