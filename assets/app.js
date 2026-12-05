@@ -187,7 +187,8 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "/" && document.activeElement !== search) {
+      var typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (e.key === "/" && document.activeElement !== search && !typing) {
         e.preventDefault();
         search.focus();
         search.select();
@@ -206,6 +207,8 @@
       window.print();
     });
   }
+
+  if (window.AstroTwilight) window.AstroTwilight.mount();
 
   /* ---------- копирование ссылки на блок ---------- */
   Array.prototype.forEach.call(document.querySelectorAll(".blk-code"), function (a) {

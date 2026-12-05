@@ -29,4 +29,4 @@
 ```
 
 Нужны пакеты `markdown` и `beautifulsoup4` (venv: `HTML/.venv`).
-После сборки `sw.js` получает новый кэш `astro-guide-v1.4` (28 файлов).
+После сборки `sw.js` получает новый кэш `astro-guide-v1.4-16867e` (29 файлов).

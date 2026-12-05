@@ -757,9 +757,135 @@ td code, th code { white-space: normal; }
   .doc-foot { padding-bottom: 20px; }
 }
 
+/* ---------- калькулятор сумерек ---------- */
+.twcalc {
+  margin: 22px 0 28px;
+  padding: 16px 16px 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.twcalc-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 12px;
+}
+
+.twcalc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.twcalc label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.twcalc input {
+  font-family: var(--sans);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  background: #0a1218;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.twcalc input:focus {
+  outline: none;
+  border-color: rgba(229, 161, 62, 0.55);
+}
+
+.twcalc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.twcalc-presets button {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.twcalc-presets button:hover { color: var(--amber); border-color: rgba(229, 161, 62, 0.45); }
+
+.twcalc-hint {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.tw-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.tw-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.tw-main .tw-name { color: var(--amber); }
+
+.tw-value {
+  text-align: right;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.tw-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.twcalc-msg { margin: 8px 0 10px; color: var(--red); }
+
+@media (min-width: 720px) {
+  .twcalc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .tw-row { flex-direction: column; gap: 2px; }
+  .tw-value { text-align: left; }
+}
+
 @media print {
   body { background: #fff; color: #111; font-size: 11pt; }
-  .side, .topbar, .totop, .progress, .nav-toggle, .scrim, .doc-foot .foot-links, .caret, .pull-btn { display: none !important; }
+  .side, .topbar, .totop, .progress, .nav-toggle, .scrim, .doc-foot .foot-links, .caret, .pull-btn, .twcalc-presets { display: none !important; }
+  .twcalc { background: none; border-color: #ccc; }
+  .twcalc input { background: none; color: #111; border-color: #bbb; }
   .main { margin: 0; }
   .doc, .doc-foot { max-width: none; padding: 0 8mm; }
   h2 { page-break-after: avoid; border-top-color: #ccc; color: #000; }
