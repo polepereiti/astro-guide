@@ -875,13 +875,12 @@
 <p class="twcalc-title">Калькулятор сумерек</p>
 <div class="twcalc-grid">
 <label>Дата <input id="twDate" required="" type="date"/></label>
-<label>Широта, ° <input id="twLat" inputmode="decimal" max="89.9" min="-89.9" step="0.1" type="number" value="60"/></label>
-<label>Долгота, ° <input id="twLon" inputmode="decimal" max="180" min="-180" step="0.1" type="number" value="30.3"/></label>
+<label>Широта, ° <input id="twLat" inputmode="decimal" max="89.9" min="-89.9" step="0.01" type="number" value="59.93"/></label>
+<label>Долгота, ° <input id="twLon" inputmode="decimal" max="180" min="-180" step="0.01" type="number" value="30.34"/></label>
 <label>Пояс, ч UTC <input id="twTz" inputmode="decimal" max="14" min="-12" step="1" type="number" value="3"/></label>
 </div>
 <div class="twcalc-presets">
-<button data-preset="60" type="button">60° с.ш.</button>
-<button data-preset="52" type="button">52° Амстердам</button>
+<button id="twSpb" type="button">Санкт-Петербург</button>
 </div>
 <p class="twcalc-hint">Север и восток — плюс. Стрелка — от конца вечерних сумерек до начала утренних. Долгота переводит солнечное время в часы пояса. Обычная ночь считается примерно до минуты; если темнота короче часа, Солнце лишь касается −18°, и минуты плавают сильнее.</p>
 <div aria-live="polite" class="twcalc-out" id="twOut"></div>

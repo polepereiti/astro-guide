@@ -136,17 +136,6 @@
     return { start: start, end: end, midnight: null };
   }
 
-  function euOffset(y, m, d) {
-    function lastSunday(year, month) {
-      var last = new Date(Date.UTC(year, month, 0));
-      return last.getUTCDate() - last.getUTCDay();
-    }
-    var cur = Date.UTC(y, m - 1, d);
-    var start = Date.UTC(y, 2, lastSunday(y, 3));
-    var end = Date.UTC(y, 9, lastSunday(y, 10));
-    return cur >= start && cur <= end ? 2 : 1;
-  }
-
   function roundMin(ms) {
     return Math.round(ms / 60000) * 60000;
   }
@@ -261,37 +250,21 @@
       });
     }
 
-    function applyPreset(preset) {
-      form.setAttribute("data-preset", preset);
-      if (preset === "60") {
-        latEl.value = "60";
-        lonEl.value = "30.3";
+    var spb = document.getElementById("twSpb");
+    if (spb) {
+      spb.addEventListener("click", function () {
+        latEl.value = "59.93";
+        lonEl.value = "30.34";
         tzEl.value = "3";
-      } else {
-        latEl.value = "52.4";
-        lonEl.value = "4.9";
-        var parts = (dateEl.value || "").split("-");
-        if (parts.length === 3) {
-          tzEl.value = String(euOffset(parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10)));
-        }
-      }
-      render();
-    }
-
-    Array.prototype.forEach.call(form.querySelectorAll("[data-preset]"), function (btn) {
-      btn.addEventListener("click", function () {
-        applyPreset(btn.getAttribute("data-preset"));
+        render();
       });
-    });
+    }
     ["input", "change"].forEach(function (ev) {
-      latEl.addEventListener(ev, function () { form.setAttribute("data-preset", ""); render(); });
-      lonEl.addEventListener(ev, function () { form.setAttribute("data-preset", ""); render(); });
-      tzEl.addEventListener(ev, function () { form.setAttribute("data-preset", ""); render(); });
+      latEl.addEventListener(ev, render);
+      lonEl.addEventListener(ev, render);
+      tzEl.addEventListener(ev, render);
     });
-    dateEl.addEventListener("change", function () {
-      if (form.getAttribute("data-preset") === "52") applyPreset("52");
-      else render();
-    });
+    dateEl.addEventListener("change", render);
     render();
   }
 
@@ -299,7 +272,6 @@
     mount: mount,
     nightSpan: nightSpan,
     crossingUT: crossingUT,
-    euOffset: euOffset,
     fmtHM: fmtHM,
     fmtDay: fmtDay
   };
