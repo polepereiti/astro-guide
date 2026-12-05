@@ -301,6 +301,30 @@ body {
 .crumbs { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crumbs b { color: var(--ink-dim); font-weight: 500; }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.pull-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pull-btn:hover { border-color: rgba(229, 161, 62, 0.45); }
+.pull-btn:disabled { opacity: 0.55; cursor: default; }
+
 .to-audit {
   color: var(--teal);
   text-decoration: none;
@@ -746,7 +770,7 @@ td code, th code { white-space: normal; }
 
 @media print {
   body { background: #fff; color: #111; font-size: 11pt; }
-  .side, .topbar, .totop, .progress, .nav-toggle, .scrim, .doc-foot .foot-links, .caret { display: none !important; }
+  .side, .topbar, .totop, .progress, .nav-toggle, .scrim, .doc-foot .foot-links, .caret, .pull-btn { display: none !important; }
   .main { margin: 0; }
   .doc, .doc-foot { max-width: none; padding: 0 8mm; }
   h2 { page-break-after: avoid; border-top-color: #ccc; color: #000; }

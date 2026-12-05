@@ -56,7 +56,10 @@
 <main class="main">
   <div class="topbar">
     <div class="crumbs" id="crumbs"></div>
-    <a class="to-audit" href="index.html">← К гайду</a>
+    <div class="topbar-actions">
+      <button type="button" class="pull-btn" id="pullSite" title="Забрать версию с сайта">С сайта</button>
+      <a class="to-audit" href="index.html">← К гайду</a>
+    </div>
   </div>
   <article class="doc">
     
@@ -517,18 +520,64 @@
   </article>
   <footer class="doc-foot">
     <p>Гайд собран из ИИ-заметок, проверен по документации Canon и Siril, числа пересчитаны под Canon EOS R6 Mark II.</p>
-    <p class="foot-links"><a href="index.html">Гайд</a> · <a href="audit.html">Аудит источников</a></p>
+    <p class="foot-links"><a href="index.html">Гайд</a></p>
   </footer>
 </main>
 
 <button class="totop" id="totop" aria-label="Наверх">↑</button>
 <script src="assets/app.js"></script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js").catch(function () {});
-  });
-}
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.has("update")) {
+    params.delete("update");
+    var clean = location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash;
+    history.replaceState(null, "", clean);
+  }
+
+  function pullFromSite() {
+    if (navigator.onLine === false) {
+      if (btn) btn.textContent = "Нет сети";
+      return;
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Беру…";
+    }
+    var tasks = [];
+    if (window.caches) {
+      tasks.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }));
+    }
+    if ("serviceWorker" in navigator) {
+      tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }));
+    }
+    var go = function () {
+      var url = new URL("index.html", location.href);
+      url.searchParams.set("update", String(Date.now()));
+      location.replace(url.href);
+    };
+    Promise.all(tasks).then(go, go);
+  }
+
+  var btn = document.getElementById("pullSite");
+  if (btn) btn.addEventListener("click", pullFromSite);
+  if (params.has("fresh")) {
+    pullFromSite();
+    return;
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
+        return reg.update();
+      }).catch(function () {});
+    });
+  }
+})();
 </script>
 </body>
 </html>

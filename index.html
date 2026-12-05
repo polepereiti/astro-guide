@@ -313,7 +313,7 @@
   </nav>
 
   <footer class="side-foot">
-    <a href="audit.html">Аудит источников и структура →</a><button class="print-btn" id="printBtn" type="button">Печать / PDF</button>
+    <button class="print-btn" id="printBtn" type="button">Печать / PDF</button>
   </footer>
 </aside>
 
@@ -322,7 +322,10 @@
 <main class="main">
   <div class="topbar">
     <div class="crumbs" id="crumbs"></div>
-    <a class="to-audit" href="audit.html">Аудит источников</a>
+    <div class="topbar-actions">
+      <button type="button" class="pull-btn" id="pullSite" title="Забрать версию с сайта">С сайта</button>
+      
+    </div>
   </div>
   <article class="doc">
     <header class="hero">
@@ -350,7 +353,7 @@
 <li><code class="mark mark-note">✎</code> — авторское примечание или предупреждение о риске.</li>
 <li><code class="mark mark-xref">⧉</code> — перекрёстная ссылка на другой блок.</li>
 </ul>
-<p>Все числа сверены с документацией, калькуляторами и спецификациями; места, где исходные заметки ошибались, уже исправлены прямо в тексте, а полный разбор правок — в файле <a href="audit.html">Аудит источников и структура гайда.md</a>.</p>
+<p>Все числа сверены с документацией, калькуляторами и спецификациями; места, где исходные заметки ошибались, уже исправлены прямо в тексте.</p>
 <h3 class="block-h" id="b-0-2"><a class="blk-code" href="#b-0-2">B-0.2</a><span class="blk-title">Как устроены ссылки</span></h3><p class="first-para">Каждый блок имеет код вида <code>B-2.1</code>, а ссылка ведёт на якорь <code>#b-2-1</code>. Так можно ссылаться не только на раздел, но и на конкретный абзац: например, «см. <a href="#b-12-2">B-12.2</a>» откроет ровно тот абзац про GHS. В конце разделов есть строка «Связано» — это карта переходов.</p>
 <h3 class="block-h" id="b-0-3"><a class="blk-code" href="#b-0-3">B-0.3</a><span class="blk-title">Три маршрута</span></h3><p class="first-para">Не читайте всё подряд. Выберите сценарий:</p>
 <div class="table-wrap"><table>
@@ -380,7 +383,6 @@
 </tbody>
 </table></div>
 <p>Обработка у всех маршрутов общая: разделы <a href="#sec-9">9</a>–<a href="#sec-17">17</a>. Раздел <a href="#sec-18">18</a> — распечатать и взять с собой.</p>
-<p>⧉ Связано: <a href="audit.html">Аудит источников</a> — что проверено и что исправлено.</p>
 <hr/>
 <h2 id="sec-1">1. Комплект и его пределы</h2>
 <h3 class="block-h" id="b-1-1"><a class="blk-code" href="#b-1-1">B-1.1</a><span class="blk-title">Камера</span></h3><p class="first-para">Canon EOS R6 Mark II: полный кадр 36×24 мм, 24,2 Мп (6000×4000), шаг пикселя ≈6,0 мкм, двухпиксельный автофокус, электронный затвор до 1/16000 с (только в Tv/M), батарея LP-E6NH.</p>
@@ -2014,22 +2016,67 @@ iif(L &lt;= 0.5, L, iif(L &gt;= 0.9, S * k, L * (1 - (L - 0.5)/0.4) + (S * k) * 
 <li><strong>19</strong> — <a href="#b-19-1">B-19.1</a> симптомы · <a href="#b-19-2">B-19.2</a> нет звёзд · <a href="#b-19-3">B-19.3</a> плоско · <a href="#b-19-4">B-19.4</a> StarNet · <a href="#b-19-5">B-19.5</a> стык · <a href="#b-19-6">B-19.6</a> метрики</li>
 <li><strong>20</strong> — <a href="#b-20-1">B-20.1</a> глоссарий · <a href="#b-20-2">B-20.2</a> источники · <a href="#b-20-3">B-20.3</a> открытые вопросы · <a href="#b-20-4">B-20.4</a> индекс</li>
 </ul>
-<p>⧉ Полный разбор ошибок и противоречий — в файле <a href="audit.html">Аудит источников и структура гайда.md</a>.</p>
   </article>
   <footer class="doc-foot">
     <p>Гайд собран из ИИ-заметок, проверен по документации Canon и Siril, числа пересчитаны под Canon EOS R6 Mark II.</p>
-    <p class="foot-links"><a href="index.html">Гайд</a> · <a href="audit.html">Аудит источников</a></p>
+    <p class="foot-links"><a href="index.html">Гайд</a></p>
   </footer>
 </main>
 
 <button class="totop" id="totop" aria-label="Наверх">↑</button>
 <script src="assets/app.js"></script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js").catch(function () {});
-  });
-}
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.has("update")) {
+    params.delete("update");
+    var clean = location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash;
+    history.replaceState(null, "", clean);
+  }
+
+  function pullFromSite() {
+    if (navigator.onLine === false) {
+      if (btn) btn.textContent = "Нет сети";
+      return;
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Беру…";
+    }
+    var tasks = [];
+    if (window.caches) {
+      tasks.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }));
+    }
+    if ("serviceWorker" in navigator) {
+      tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }));
+    }
+    var go = function () {
+      var url = new URL("index.html", location.href);
+      url.searchParams.set("update", String(Date.now()));
+      location.replace(url.href);
+    };
+    Promise.all(tasks).then(go, go);
+  }
+
+  var btn = document.getElementById("pullSite");
+  if (btn) btn.addEventListener("click", pullFromSite);
+  if (params.has("fresh")) {
+    pullFromSite();
+    return;
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
+        return reg.update();
+      }).catch(function () {});
+    });
+  }
+})();
 </script>
 </body>
 </html>

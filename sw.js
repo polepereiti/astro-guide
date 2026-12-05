@@ -47,23 +47,34 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function fetchAndStore(request) {
+  return fetch(request).then((response) => {
+    if (response && response.ok) {
+      const copy = response.clone();
+      const clean = new URL(request.url);
+      clean.searchParams.delete("update");
+      caches.open(CACHE_NAME).then((cache) => cache.put(clean.toString(), copy));
+    }
+    return response;
+  }).catch(() => {
+    if (request.mode === "navigate") return caches.match("./index.html");
+    return caches.match(request);
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/sw.js")) return;
+  const bypass = url.searchParams.has("update")
+    || event.request.cache === "reload"
+    || event.request.cache === "no-store";
+  if (bypass) {
+    event.respondWith(fetchAndStore(event.request));
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        const copy = response.clone();
-        if (response.ok && (event.request.url.startsWith(self.location.origin))) {
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      }).catch(() => {
-        if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
-        return caches.match(event.request);
-      });
-    })
+    caches.match(event.request).then((cached) => cached || fetchAndStore(event.request))
   );
 });
