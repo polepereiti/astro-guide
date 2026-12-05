@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Аудит источников — Астроландшафт без трекера</title>
+<meta name="description" content="Проверка утверждений, противоречия и структура гайда по астрофотографии.">
+<meta name="theme-color" content="#080c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Астрогайд">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="audit">
+<div class="progress" id="progress"></div>
+
+<button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<aside class="side" id="side">
+  <header class="brand">
+    <div class="brand-kicker">Полевой гайд · v1.3</div>
+    <a class="brand-title" href="index.html">Астроландшафт<br>без трекера</a>
+  </header>
+
+  <div class="side-search">
+    <input id="navSearch" type="search" placeholder="Найти раздел или блок" autocomplete="off" spellcheck="false">
+    <span class="hint">/</span>
+  </div>
+
+  <nav class="toc" id="toc" aria-label="Содержание">
+    <ul class="nav-list">
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#1"><span class="sec-num">01</span><span class="sec-name">1. Общая оценка</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#2"><span class="sec-num">02</span><span class="sec-name">2. Проверка ключевых утверждений</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#3"><span class="sec-num">03</span><span class="sec-name">3. Внутренние противоречия</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#4"><span class="sec-num">04</span><span class="sec-name">4. Чего в материале нет</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#5"><span class="sec-num">05</span><span class="sec-name">5. Посторонний файл</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#6"><span class="sec-num">06</span><span class="sec-name">6. Предлагаемая структура отображения</span></a></div></li>
+<li class="nav-sec"><div class="sec-row"><a class="sec-link" href="#7"><span class="sec-num">07</span><span class="sec-name">7. Что осталось проверить на своём оборудовании</span></a></div></li>
+</ul>
+  </nav>
+
+  <footer class="side-foot">
+    <a href="index.html">← Вернуться к гайду</a>
+  </footer>
+</aside>
+
+<div class="scrim" id="scrim"></div>
+
+<main class="main">
+  <div class="topbar">
+    <div class="crumbs" id="crumbs"></div>
+    <a class="to-audit" href="index.html">← К гайду</a>
+  </div>
+  <article class="doc">
+    
+<p><strong>Что это.</strong> Проверка 19 файлов по астрофотографии, собранных из ответов встроенного ИИ Chrome, и предложение структуры для сведения их в один гайд. Сам гайд — в файле <a href="index.html">Астро-гайд.md</a>.</p>
+<p><strong>Дата аудита:</strong> 5 декабря 2026. <strong>Проверено файлов:</strong> 20 (19 по теме + 1 посторонний).</p>
+<hr/>
+<h2 id="1">1. Общая оценка</h2>
+<p>Материал в целом рабочий: это не выдумка «из воздуха», а пересказ реальных методик (Siril, StarNet++, HDR-склейка через Blend If, фильтры, пресеты C1–C3). Уровень детализации высокий, последовательность шагов в большинстве файлов логична.</p>
+<p>Проблемы другого рода:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Тип проблемы</th>
+<th>Масштаб</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Фактические ошибки в числах</td>
+<td>6 существенных</td>
+<td>ISO второго усиления, выдержки по NPF, размер кадра Ориона</td>
+</tr>
+<tr>
+<td>Внутренние противоречия</td>
+<td>~10 пар утверждений</td>
+<td>Выдержки, дарки, число кадров, инструменты</td>
+</tr>
+<tr>
+<td>Устаревшие/смешанные инструменты</td>
+<td>1 слой</td>
+<td>Часть файлов написана под Starry Landscape Stacker + StarStaX, часть — под Siril</td>
+</tr>
+<tr>
+<td>Непроверяемые утверждения</td>
+<td>~8</td>
+<td>Модель пульта, характеристики фильтров, «−0,3–0,5 стопа»</td>
+</tr>
+<tr>
+<td>Отсутствующие темы</td>
+<td>~8</td>
+<td>Роса, питание на морозе, отбраковка кадров, постобработка треков</td>
+</tr>
+<tr>
+<td>Посторонний файл</td>
+<td>1</td>
+<td>Результаты кошачьей выставки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Главный вывод: гайд можно брать в поле, но числовые параметры нужно привести к одной версии и пересчитать под конкретную камеру, иначе разные разделы дают разные выдержки для одной и той же сцены.</p>
+<hr/>
+<h2 id="2">2. Проверка ключевых утверждений</h2>
+<p>Обозначения: <strong>верно</strong> — подтверждено первоисточником; <strong>правдоподобно</strong> — методика корректна, конкретные числа не проверяемы; <strong>спорно</strong> — работает, но обоснование или формулировка неверны; <strong>ошибка</strong> — противоречит источникам; <strong>?</strong> — проверить нечем.</p>
+<h3 id="21">2.1. Камера и оптика</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Утверждение в файлах</th>
+<th>Вердикт</th>
+<th>Что на самом деле</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>R6 Mark II: 24,2 Мп, 6000×4000, пиксель 5,98 мкм</td>
+<td>верно</td>
+<td>24,2 Мп, 6000×4000, шаг пикселя ≈6,0 мкм (<a href="https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0100.html">Canon</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Электронный затвор до 1/16000</td>
+<td>верно</td>
+<td>1/16000 только в Tv/M, иначе 1/8000 (<a href="https://www.canon-europe.com/cameras/eos-r6-mark-ii/specifications/">Canon</a>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>«Двойное базовое усиление: ISO 100 и ISO 800»</td>
+<td><strong>ошибка</strong></td>
+<td>Второе усиление включается на <strong>ISO 400</strong> (<a href="https://alpereninyeri.com/araclar/noise-testi/camera/canon-eos-r6-mark-ii-efcs">измерения read noise R6 II</a>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Уровень чёрного 2048 ADU</td>
+<td>верно</td>
+<td>2048 в 14-битном CR3; Canon использует эту константу независимо от ISO (<a href="https://siril.org/tutorials/synthetic-biases/">Siril: synthetic biases</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>«2048 — это пересчёт в 16-битную шкалу Siril»</td>
+<td><strong>ошибка формулировки</strong></td>
+<td>2048 — это ADU 14-битного файла. При линейном пересчёте в 16 бит было бы 8192. Значение для Siril верное, объяснение — нет</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Объектив: «Canon EF 24mm f/1.4L» и «Canon RF 100mm f/2.8L Macro» в разных файлах</td>
+<td><strong>снято</strong></td>
+<td>Автор подтвердил: оба объектива RF — <a href="https://www.canon-europe.com/lenses/rf-24mm-f1-4l-vcm/specifications/">RF 24mm F1.4L VCM</a> и <a href="https://www.usa.canon.com/support/p/rf100mm-f2-8-l-macro-is-usm">RF 100mm F2.8L Macro IS USM</a>; резьба 67 мм у обоих</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Гиперфокал 100 мм на f/2.8 ≈ 120–140 м</td>
+<td>верно</td>
+<td>H = f²/(N·c) ≈ 119 м при c = 0,03 мм</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-npf">2.2. Выдержки и NPF</h3>
+<p>Пересчёт для R6 II (пиксель 6,0 мкм) по формуле t = (35·N + 30·p)/f, склонение 0°:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Объектив</th>
+<th>Диафрагма</th>
+<th>NPF в источниках</th>
+<th>Расчёт</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 мм</td>
+<td>f/1.4</td>
+<td>—</td>
+<td>9,5 с</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24 мм</td>
+<td>f/1.8</td>
+<td>«≈4,8 с, строгий NPF»</td>
+<td><strong>10,1 с</strong></td>
+<td>ошибка в 2 раза</td>
+</tr>
+<tr>
+<td>24 мм</td>
+<td>f/2.8</td>
+<td>—</td>
+<td>11,6 с</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100 мм</td>
+<td>f/2.8</td>
+<td>«1,4 с, строгий NPF»</td>
+<td><strong>2,8 с</strong></td>
+<td>ошибка в 2 раза</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источники расчёта: <a href="https://lensfinder.org/en/tools/npf-rule-calculator">калькулятор NPF</a>, <a href="https://themilkywaytonight.com/learn/npf-rule-calculator.html">таблица по камерам</a>.</p>
+<p>Что при этом важно: <strong>практические рекомендации 5–6 с (24 мм) и 1,6–2 с (100 мм) сами по себе разумны</strong> — это примерно 60–70 % от предела NPF, комфортный запас для 100 % просмотра. Неверно только обоснование («строгий NPF»). При этом файл «Астро на 100 мм» пишет «звёзды превращаются в чёрточки после 3–4 секунд» — и это как раз совпадает с настоящим NPF ≈ 2,8 с. То есть внутри одного набора документов соседствуют верный и неверный расчёт.</p>
+<p>Отдельно: пресет C1 в файле «Пользовательский режим» задаёт <strong>10″</strong> на 24 мм, что противоречит и 5–6 с, и NPF (10 с — ровно на пределе, звёзды начнут вытягиваться).</p>
+<h3 id="23">2.3. Астрономия сюжетов</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Утверждение</th>
+<th>Вердикт</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>Орион в декабре–феврале на 20–30° над южным горизонтом (60° с.ш.)</td>
+<td>верно</td>
+<td>Кульминация пояса ≈ 90° − 60° = 30°</td>
+</tr>
+<tr>
+<td>9</td>
+<td>«Пояс, меч, Бетельгейзе и Ригель занимают почти весь вертикальный кадр 100 мм»</td>
+<td><strong>ошибка</strong></td>
+<td>Вертикальное поле 24×100 мм = 13,7°. Бетельгейзе–Ригель ≈ 18–20°. В кадр влезает пояс с мечом (≈6°), но не всё созвездие</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Плеяды + Альдебаран помещаются в кадр 100 мм</td>
+<td>верно</td>
+<td>≈14° при горизонтальном поле 20,4°</td>
+</tr>
+<tr>
+<td>11</td>
+<td>«Альбирео — основание креста Лебедя»</td>
+<td><strong>ошибка</strong></td>
+<td>Альбирео — «клюв» (голова) Лебедя; основание креста — Денеб</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Кассиопея летом низко на севере</td>
+<td>правдоподобно</td>
+<td>На 60° с.ш. она околополярна: в августе вечером действительно низко на С/СВ</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Широта 60° с.ш. (Петербург, Карелия)</td>
+<td>правдоподобно, но не универсально</td>
+<td>Для 52° с.ш. (Амстердам) высоты кульминаций на ~8° выше, Полярная ниже. Все «градусы над горизонтом» в гайде надо пересчитывать под точку съёмки</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-siril">2.4. Siril и обработка</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Утверждение</th>
+<th>Вердикт</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>Siril 1.4.5 — актуальная версия</td>
+<td>верно</td>
+<td>Выпущена 28.10.2026 (<a href="https://siril.org/download/2026-10-28-siril-1-4-5/">siril.org</a>)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Curves Transformation — новый инструмент 1.4</td>
+<td>верно</td>
+<td>Появился в 1.4.0 (<a href="https://siril.org/download/2025-12-05-siril-1-4-0/">release notes</a>)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Pixel Math с графическим интерфейсом</td>
+<td>верно</td>
+<td>Есть GUI (<a href="https://siril.org/tutorials/pixelmath/">туториал</a>)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Image Pattern Alignment (planetary — full disk)</td>
+<td>верно</td>
+<td>Метод есть в 1.4, но это <strong>только сдвиг</strong> по кросс-корреляции (<a href="https://siril.readthedocs.io/en/stable/preprocessing/registration.html">docs</a>)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Winsorized Sigma Clipping</td>
+<td>верно</td>
+<td>Есть в списке алгоритмов (<a href="https://siril.readthedocs.io/en/stable/preprocessing/stacking.html">stacking docs</a>)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>OSC_Preprocessing и 4 папки lights/darks/flats/biases</td>
+<td>верно</td>
+<td>(<a href="https://siril.readthedocs.io/en/stable/scripts/Script-files.html">Script files</a>)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Синтетический bias <code>=2048</code></td>
+<td>верно</td>
+<td>Siril официально рекомендует (<a href="https://siril.org/tutorials/synthetic-biases/">synthetic biases</a>)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>HDR_Multiscale.py и Statistical_Stretch.py «в репозитории Siril»</td>
+<td><strong>спорно</strong></td>
+<td>Это сторонние скрипты (Seti Astro и др.). В стандартный набор 1.4 не входят, ставятся отдельно (<a href="https://siril.readthedocs.io/en/stable/scripts/python-scripts-list.html">список скриптов</a>)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>GraXpert-AI доступен из Siril</td>
+<td>верно</td>
+<td>Интерфейс к GraXpert появился в 1.4.0</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SPCC с выбором сенсора «Canon EOS R6 Mark II»</td>
+<td><strong>спорно</strong></td>
+<td>Модели может не быть в базе сенсоров; обычно выбирают ближайший сенсор или автоопределение по заголовку</td>
+</tr>
+<tr>
+<td>24</td>
+<td>«GHS с отрицательным коэффициентом растяжения»</td>
+<td><strong>ошибка</strong></td>
+<td>D = ln(D+1) ≥ 0; отрицательного растяжения нет. Уменьшать звёзды надо через HP/SP, кривые или морфологию (<a href="https://siril.org/tutorials/ghs/">GHS tutorial</a>)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Формула возврата звёзд <code>1 − (1−a)(1−b)</code> = Screen</td>
+<td>верно</td>
+<td>Математически корректно</td>
+</tr>
+<tr>
+<td>26</td>
+<td>HDR-формулы Pixel Math <code>iif(L&gt;0.75, S*k, L)</code></td>
+<td>правдоподобно</td>
+<td>Синтаксис <code>iif</code> корректен; риск — клиппинг при S·k &gt; 1 и жёсткая граница при простом пороге</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Blend If: Underlying Layer, чёрный ползунок 150–200, расщепление Option</td>
+<td>правдоподобно</td>
+<td>Метод рабочий, числа — отправная точка, не догма</td>
+</tr>
+<tr>
+<td>28</td>
+<td>«Дарки на R6 II не нужны»</td>
+<td><strong>спорно</strong></td>
+<td>Верно для 5–8 с при прохладной погоде; при 20 с (треки), жаре и агрессивном HDR дарки заметно помогают. В другом файле написано обратное</td>
+</tr>
+<tr>
+<td>29</td>
+<td>«Смещение звёзд = естественный дизеринг»</td>
+<td><strong>спорно</strong></td>
+<td>Для стека со штатива — да; при съёмке треков дизеринга нет вообще</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Starry Landscape Stacker поворачивает кадры за звёздами</td>
+<td>правдоподобно</td>
+<td>Соответствует описанию программы; SLS — macOS, платная, работает с TIFF/JPEG</td>
+</tr>
+<tr>
+<td>31</td>
+<td>StarStaX для треков</td>
+<td><strong>спорно (устарело)</strong></td>
+<td>Работает, но Siril умеет то же через Pixel Maximum stacking</td>
+</tr>
+<tr>
+<td>32</td>
+<td>«Два стекла забирают 0,3–0,5 стопа»</td>
+<td><strong>?</strong></td>
+<td>Зависит от фильтров; проверяется по гистограмме, а не по таблице</td>
+</tr>
+<tr>
+<td>33</td>
+<td>JJC BTR-C1: спаривание W+T 3 с, CR2032</td>
+<td><strong>?</strong></td>
+<td>Правдоподобно, но сверять с инструкцией производителя</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Интервал 00:00:01 при выдержке 5–6 с</td>
+<td><strong>спорно</strong></td>
+<td>Canon отсчитывает интервал от начала экспозиции; при интервале меньше выдержки паузы фактически нет</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="3">3. Внутренние противоречия</h2>
+<p>Их надо снять, иначе гайд будет «спорить сам с собой»:</p>
+<ol>
+<li><strong>Выдержка 24 мм:</strong> 5–6 с («Выдержки») против 10 с (пресет C1).</li>
+<li><strong>Выдержка 100 мм:</strong> 1,6–2 с («Выдержки») против 2,5–4 с («Астро на 100 мм») против 3,2 с (пресет C3).</li>
+<li><strong>Дарки:</strong> «не нужны, хватит синтетического bias» («Siril 2») против «снимайте 15–30 сразу после серии» («Выдержки», «Калибровочные кадры»).</li>
+<li><strong>Bias:</strong> «синтетический =2048» против «30–40 кадров в поле».</li>
+<li><strong>Число кадров 24 мм:</strong> 30 / 30–50 / 40–60.</li>
+<li><strong>Число кадров 100 мм:</strong> 40–60 / 60–100 / 45.</li>
+<li><strong>Инструменты:</strong> часть гайда построена на Starry Landscape Stacker + StarStaX, часть — на Siril. Два разных мира в одном наборе.</li>
+<li><strong>Объектив 100 мм:</strong> EF против RF — снято, автор подтвердил RF-версию.</li>
+<li><strong>ISO:</strong> «100 и 800» против фактического 400.</li>
+<li><strong>Статус дарков как «библиотеки»:</strong> «снимать каждый раз в поле» против «хранить мастер-дарки по температурам».</li>
+</ol>
+<hr/>
+<h2 id="4">4. Чего в материале нет</h2>
+<p>Пробелы, которые стоило закрыть. В версии гайда 1.1 они закрыты блоками B-1.6, B-1.7, B-5.4, B-5.5, B-6.5–B-6.7, B-9.4, B-19.6 и шестью блоками по Siril:</p>
+<ul>
+<li>роса и обогрев объектива, конденсат при возврате в тепло;</li>
+<li>питание: запасные аккумуляторы, павербанк, поведение LP-E6NH на морозе;</li>
+<li>отбраковка кадров (облака, самолёты, смаз) до сложения;</li>
+<li>постобработка треков как отдельный сценарий (Pixel Maximum, вычитание дарков, зачем пауза между кадрами);</li>
+<li>лунный свет и фазы: когда Луна помогает, а когда убивает фон;</li>
+<li>композиция: горизонт, полярная ось, «куда смотрит» кадр;</li>
+<li>авторские права, метаданные, экспорт для печати;</li>
+<li>единая версия комплекта (что именно лежит в сумке).</li>
+</ul>
+<hr/>
+<h2 id="5">5. Посторонний файл</h2>
+<p><code>Результаты выставки для публикации.md</code> — результаты кошачьей выставки WCF (21–22.02.26), к астрофотографии отношения не имеет. Похоже на случайное попадание в папку <code>Astro/</code>. В гайд не включён; файл стоит перенести или удалить.</p>
+<hr/>
+<h2 id="6">6. Предлагаемая структура отображения</h2>
+<h3 id="61">6.1. Принципы</h3>
+<ol>
+<li><strong>Один линейный маршрут</strong> «подготовка → съёмка → обработка → сборка → публикация». Читатель в поле не должен выбирать между двумя программами.</li>
+<li><strong>Три сценария вместо одного гайда:</strong> Млечный Путь на 24 мм, треки на 24 мм, созвездия на 100 мм. Общая теория — один раз, дальше — ветки.</li>
+<li><strong>Блочные идентификаторы.</strong> Каждый смысловой блок получает код <code>B-&lt;раздел&gt;.&lt;номер&gt;</code>. Тогда ссылка работает и на раздел, и на конкретный абзац: <code>[B-2.1](#b-2-1)</code>.</li>
+<li><strong>Правки видны, но не мешают.</strong> Итоговый гайд читается как обычный текст: ошибки исправлены прямо в формулировках, без пометок «было / стало». След правок остаётся здесь — в таблице проверки, где у каждого пункта указан вердикт и источник. В рабочем тексте остались только <code class="mark mark-note">✎</code> (примечание) и <code class="mark mark-xref">⧉</code> (переход).</li>
+<li><strong>Один источник истины для чисел.</strong> Все параметры съёмки живут в одной таблице (раздел 2 и раздел 3), остальные разделы на неё ссылаются, а не повторяют.</li>
+</ol>
+<h3 id="62">6.2. Карта разделов</h3>
+<pre><code>0.  Как читать гайд            — легенда, ID, три маршрута
+1.  Комплект                   — камера, объективы, фильтры, пульт
+2.  Расчёт экспозиции          — NPF, ISO, диафрагма (единая таблица)
+3.  Камера: пресеты и меню     — C1–C3, интервалометр, пульт
+4.  Фокусировка                — 30-секундный алгоритм
+5.  Планирование сюжета        — сезоны, приложения, Луна
+6.  Съёмка: три сценария       — A/B/C с таймингами
+7.  Фильтры                    — диффузия, лучи, бутерброд
+8.  Калибровочные кадры        — таблица + правило «дарки/без дарков»
+9.  Пайплайн: что где делать    — Siril / SLS / Photoshop, таблица выбора
+10. Siril: RAW → стек           — конвертация, калибровка, регистрация
+11. Siril: линейный этап        — градиент, SPCC, шум
+12. Siril: растяжение и HDR     — GHS, HDR_Multiscale
+13. Звёзды: StarNet2            — разделение, уменьшение, возврат
+14. Земля: HDR-склейка          — Pixel Math или Blend If
+15. Сведение неба и земли       — маска горизонта, кайма, дымка
+16. Слои со звёздами и фильтрами— Difference, Lighten, Levels
+17. Финал и экспорт             — Camera Raw, sRGB, веб/печать
+18. Чек-листы и тайминги        — перед выездом / на месте / дома
+19. Если что-то пошло не так    — таблица симптом → причина → лечение
+20. Приложения                  — глоссарий, источники, открытые вопросы
+</code></pre>
+<h3 id="63">6.3. Навигация</h3>
+<ul>
+<li><strong>Верхний блок «Быстрый старт»</strong> в разделе 0: три ссылки — «я снимаю Млечный Путь», «я снимаю треки», «я снимаю созвездия» → сразу в 6.A / 6.B / 6.C.</li>
+<li><strong>В конце каждого раздела</strong> — строка «Связано:» с 2–4 ссылками вперёд и назад.</li>
+<li><strong>Оглавление</strong> с якорями в начале файла (в гайде уже есть).</li>
+<li><strong>Единый словарь терминов</strong> в приложении, чтобы «стек», «стек-кадр» и «стек земли» не путались.</li>
+</ul>
+<h3 id="64">6.4. Где это смотреть</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Чем хорош</th>
+<th>Ограничение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obsidian / VS Code</td>
+<td>якоря и перекрёстные ссылки работают сразу</td>
+<td>нужен локальный клиент</td>
+</tr>
+<tr>
+<td>GitHub / GitLab</td>
+<td>нормальный рендер, история изменений</td>
+<td>иногда вырезает <code>id</code> у <code>&lt;a&gt;</code></td>
+</tr>
+<tr>
+<td>MkDocs / Docsify</td>
+<td>навигация, поиск, одна команда для публикации</td>
+<td>нужна сборка</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>удобно в поле с телефона</td>
+<td>ссылки теряют интерактивность</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для поля практичнее всего: один <code>.md</code> в Obsidian на телефоне плюс распечатка раздела 18 (чек-листы).</p>
+<hr/>
+<h2 id="7">7. Что осталось проверить на своём оборудовании</h2>
+<p>Эти вещи нельзя закрыть литературой — только измерением:</p>
+<ol>
+<li><strong>Значение bias для вашего экземпляра.</strong> Снимите дарк 1/8000, откройте статистику: медиана должна быть ≈2048. Если Siril показывает другое — используйте своё число.</li>
+<li><strong>SPCC.</strong> Проверьте, есть ли R6 II в списке сенсоров; если нет — какой сенсор даёт нейтральный результат на вашем стеке.</li>
+<li><strong>Интервалометр.</strong> Снимите 5 кадров с интервалом 00:00:01 при выдержке 5 с и посмотрите тайминги в EXIF: будет ли реальная пауза.</li>
+<li><strong>Потери на фильтрах.</strong> Один кадр без фильтра и один с бутербродом при одинаковых параметрах — сравните медиану фона.</li>
+<li><strong>Пульт.</strong> Сверьте процедуру спаривания с бумажной инструкцией JJC.</li>
+</ol>
+  </article>
+  <footer class="doc-foot">
+    <p>Гайд собран из ИИ-заметок, проверен по документации Canon и Siril, числа пересчитаны под Canon EOS R6 Mark II.</p>
+    <p class="foot-links"><a href="index.html">Гайд</a> · <a href="audit.html">Аудит источников</a></p>
+  </footer>
+</main>
+
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+<script src="assets/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

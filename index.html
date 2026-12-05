@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Астроландшафт без трекера — полный гайд</title>
+<meta name="description" content="Полевой гайд по съёмке Млечного Пути, треков и созвездий без трекера: Canon R6 II, Siril, Photoshop.">
+<meta name="theme-color" content="#080c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Астрогайд">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="guide">
+<div class="progress" id="progress"></div>
+
+<button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<aside class="side" id="side">
+  <header class="brand">
+    <div class="brand-kicker">Полевой гайд · v1.3</div>
+    <a class="brand-title" href="index.html">Астроландшафт<br>без трекера</a>
+  </header>
+
+  <div class="side-search">
+    <input id="navSearch" type="search" placeholder="Найти раздел или блок" autocomplete="off" spellcheck="false">
+    <span class="hint">/</span>
+  </div>
+
+  <nav class="toc" id="toc" aria-label="Содержание">
+    <ul class="nav-list">
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-0"><span class="sec-num">0</span><span class="sec-name">Как читать гайд</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-0-1"><span class="b-code">B-0.1</span> Легенда</a></li>
+<li><a href="#b-0-2"><span class="b-code">B-0.2</span> Как устроены ссылки</a></li>
+<li><a href="#b-0-3"><span class="b-code">B-0.3</span> Три маршрута</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-1"><span class="sec-num">1</span><span class="sec-name">Комплект и его пределы</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-1-1"><span class="b-code">B-1.1</span> Камера</a></li>
+<li><a href="#b-1-2"><span class="b-code">B-1.2</span> Объективы: что каждый умеет и где ломается</a></li>
+<li><a href="#b-1-3"><span class="b-code">B-1.3</span> Три регулятора на 100 мм, которые портят серию</a></li>
+<li><a href="#b-1-4"><span class="b-code">B-1.4</span> Фильтры, пульт, штатив</a></li>
+<li><a href="#b-1-5"><span class="b-code">B-1.5</span> Чего в сумке обычно не хватает</a></li>
+<li><a href="#b-1-6"><span class="b-code">B-1.6</span> Питание: USB-C, павербанк, мороз</a></li>
+<li><a href="#b-1-7"><span class="b-code">B-1.7</span> Роса и температура: главная причина испорченных ночей</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-2"><span class="sec-num">2</span><span class="sec-name">Расчёт экспозиции</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-2-1"><span class="b-code">B-2.1</span> Выдержка: правило NPF, пересчитанное под R6 II</a></li>
+<li><a href="#b-2-2"><span class="b-code">B-2.2</span> Диафрагма: зачем прикрывать 24 мм</a></li>
+<li><a href="#b-2-3"><span class="b-code">B-2.3</span> ISO: как выбрать и чего не делать</a></li>
+<li><a href="#b-2-4"><span class="b-code">B-2.4</span> Сколько кадров нужно</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-3"><span class="sec-num">3</span><span class="sec-name">Камера: пресеты и меню</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-3-1"><span class="b-code">B-3.1</span> Базовые настройки, одинаковые для всех сценариев</a></li>
+<li><a href="#b-3-2"><span class="b-code">B-3.2</span> Три пресета C1–C3</a></li>
+<li><a href="#b-3-3"><span class="b-code">B-3.3</span> Как сохранить и почему Auto update — Disable</a></li>
+<li><a href="#b-3-4"><span class="b-code">B-3.4</span> Интервалометр: как он считает на самом деле</a></li>
+<li><a href="#b-3-5"><span class="b-code">B-3.5</span> Пульт JJC BTR-C1</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-4"><span class="sec-num">4</span><span class="sec-name">Фокусировка</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-4-1"><span class="b-code">B-4.1</span> Алгоритм на 40 секунд</a></li>
+<li><a href="#b-4-2"><span class="b-code">B-4.2</span> Проверка и фиксация</a></li>
+<li><a href="#b-4-3"><span class="b-code">B-4.3</span> Focus Peaking: когда помогает, а когда мешает</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-5"><span class="sec-num">5</span><span class="sec-name">Планирование сюжета</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-5-1"><span class="b-code">B-5.1</span> Инструменты</a></li>
+<li><a href="#b-5-2"><span class="b-code">B-5.2</span> Сезоны и высоты</a></li>
+<li><a href="#b-5-3"><span class="b-code">B-5.3</span> Луна и засветка</a></li>
+<li><a href="#b-5-4"><span class="b-code">B-5.4</span> Окна темноты и календарь Луны</a></li>
+<li><a href="#b-5-5"><span class="b-code">B-5.5</span> Место, доступ и безопасность</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-6"><span class="sec-num">6</span><span class="sec-name">Съёмка: три сценария</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-6-1"><span class="b-code">B-6.1</span> Сценарий A — Млечный Путь на 24 мм (стек)</a></li>
+<li><a href="#b-6-2"><span class="b-code">B-6.2</span> Сценарий B — треки на 24 мм</a></li>
+<li><a href="#b-6-3"><span class="b-code">B-6.3</span> Сценарий C — созвездия и Луна на 100 мм</a></li>
+<li><a href="#b-6-4"><span class="b-code">B-6.4</span> Что делать сразу после серии</a></li>
+<li><a href="#b-6-5"><span class="b-code">B-6.5</span> Треки: арифметика серии</a></li>
+<li><a href="#b-6-6"><span class="b-code">B-6.6</span> Панорама и мозаика</a></li>
+<li><a href="#b-6-7"><span class="b-code">B-6.7</span> Таймлапс из той же серии</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-7"><span class="sec-num">7</span><span class="sec-name">Фильтры</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-7-1"><span class="b-code">B-7.1</span> Что делает каждый фильтр</a></li>
+<li><a href="#b-7-2"><span class="b-code">B-7.2</span> Правило одного кадра</a></li>
+<li><a href="#b-7-3"><span class="b-code">B-7.3</span> Бутерброд: порядок и почему так</a></li>
+<li><a href="#b-7-4"><span class="b-code">B-7.4</span> Экспозиция и угол</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-8"><span class="sec-num">8</span><span class="sec-name">Калибровочные кадры</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-8-1"><span class="b-code">B-8.1</span> Сводная таблица</a></li>
+<li><a href="#b-8-2"><span class="b-code">B-8.2</span> Дарки: когда да, когда нет</a></li>
+<li><a href="#b-8-3"><span class="b-code">B-8.3</span> Bias: синтетический вместо серии</a></li>
+<li><a href="#b-8-4"><span class="b-code">B-8.4</span> Флэты: обязательны для 24 мм</a></li>
+<li><a href="#b-8-5"><span class="b-code">B-8.5</span> Библиотека мастер-кадров</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-9"><span class="sec-num">9</span><span class="sec-name">Пайплайн: что где делать</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-9-1"><span class="b-code">B-9.1</span> Главное решение: один инструмент на этап</a></li>
+<li><a href="#b-9-2"><span class="b-code">B-9.2</span> Схема файлов</a></li>
+<li><a href="#b-9-3"><span class="b-code">B-9.3</span> Порядок, если коротко</a></li>
+<li><a href="#b-9-4"><span class="b-code">B-9.4</span> Отбраковка до сложения</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-10"><span class="sec-num">10</span><span class="sec-name">Siril: от RAW до стека</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-10-1"><span class="b-code">B-10.1</span> Два способа начать</a></li>
+<li><a href="#b-10-2"><span class="b-code">B-10.2</span> Конвертация</a></li>
+<li><a href="#b-10-3"><span class="b-code">B-10.3</span> Калибровка</a></li>
+<li><a href="#b-10-4"><span class="b-code">B-10.4</span> Регистрация</a></li>
+<li><a href="#b-10-5"><span class="b-code">B-10.5</span> Сложение неба</a></li>
+<li><a href="#b-10-6"><span class="b-code">B-10.6</span> Сложение земли</a></li>
+<li><a href="#b-10-7"><span class="b-code">B-10.7</span> Несколько ночей в один стек</a></li>
+<li><a href="#b-10-8"><span class="b-code">B-10.8</span> Drizzle: когда он действительно нужен</a></li>
+<li><a href="#b-10-9"><span class="b-code">B-10.9</span> Файлы, диск и порядок в рабочем каталоге</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-11"><span class="sec-num">11</span><span class="sec-name">Siril: линейный этап</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-11-1"><span class="b-code">B-11.1</span> Кадрирование и фон</a></li>
+<li><a href="#b-11-2"><span class="b-code">B-11.2</span> Калибровка цвета (SPCC)</a></li>
+<li><a href="#b-11-3"><span class="b-code">B-11.3</span> Зелёный шум</a></li>
+<li><a href="#b-11-4"><span class="b-code">B-11.4</span> Деконволюция: осторожно и на линейном этапе</a></li>
+<li><a href="#b-11-5"><span class="b-code">B-11.5</span> Как проверить, что фон действительно выровнен</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-12"><span class="sec-num">12</span><span class="sec-name">Siril: растяжение и HDR неба</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-12-1"><span class="b-code">B-12.1</span> GHS: два прохода</a></li>
+<li><a href="#b-12-2"><span class="b-code">B-12.2</span> HDR-компрессия</a></li>
+<li><a href="#b-12-3"><span class="b-code">B-12.3</span> Альтернатива без скриптов</a></li>
+<li><a href="#b-12-4"><span class="b-code">B-12.4</span> Autostretch, Histogram, GHS: что когда</a></li>
+<li><a href="#b-12-5"><span class="b-code">B-12.5</span> Цветность звёзд: откуда берётся и как не потерять</a></li>
+<li><a href="#b-12-6"><span class="b-code">B-12.6</span> HDR-сведение длинного и короткого наборов в Siril 1.4.5</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-13"><span class="sec-num">13</span><span class="sec-name">Звёзды: StarNet2 и уменьшение</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-13-1"><span class="b-code">B-13.1</span> Разделение</a></li>
+<li><a href="#b-13-2"><span class="b-code">B-13.2</span> Работа со starless</a></li>
+<li><a href="#b-13-3"><span class="b-code">B-13.3</span> Три способа уменьшить звёзды</a></li>
+<li><a href="#b-13-4"><span class="b-code">B-13.4</span> Возврат звёзд</a></li>
+<li><a href="#b-13-5"><span class="b-code">B-13.5</span> Star Recomposition вместо ручного Screen</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-14"><span class="sec-num">14</span><span class="sec-name">Земля: HDR-склейка</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-14-1"><span class="b-code">B-14.1</span> Два инструмента, две ниши</a></li>
+<li><a href="#b-14-2"><span class="b-code">B-14.2</span> Siril: коэффициент k и формула</a></li>
+<li><a href="#b-14-3"><span class="b-code">B-14.3</span> Photoshop: Blend If по шагам</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-15"><span class="sec-num">15</span><span class="sec-name">Сведение неба и земли</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-15-1"><span class="b-code">B-15.1</span> Порядок слоёв и масштаб</a></li>
+<li><a href="#b-15-2"><span class="b-code">B-15.2</span> Маска по синему каналу</a></li>
+<li><a href="#b-15-3"><span class="b-code">B-15.3</span> Три финальных штриха</a></li>
+<li><a href="#b-15-4"><span class="b-code">B-15.4</span> Засветка у горизонта (24 мм)</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-16"><span class="sec-num">16</span><span class="sec-name">Слои со звёздами и фильтрами</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-16-1"><span class="b-code">B-16.1</span> Кадр с фильтром как отдельный слой</a></li>
+<li><a href="#b-16-2"><span class="b-code">B-16.2</span> Убрать «молочную пелену»</a></li>
+<li><a href="#b-16-3"><span class="b-code">B-16.3</span> Защита земли</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-17"><span class="sec-num">17</span><span class="sec-name">Финал и экспорт</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-17-1"><span class="b-code">B-17.1</span> Объединение и Camera Raw</a></li>
+<li><a href="#b-17-2"><span class="b-code">B-17.2</span> Экспорт</a></li>
+<li><a href="#b-17-3"><span class="b-code">B-17.3</span> Чего в исходниках не было</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-18"><span class="sec-num">18</span><span class="sec-name">Чек-листы и тайминги</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-18-1"><span class="b-code">B-18.1</span> Перед выездом</a></li>
+<li><a href="#b-18-2"><span class="b-code">B-18.2</span> На месте, по шагам</a></li>
+<li><a href="#b-18-3"><span class="b-code">B-18.3</span> Дома</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-19"><span class="sec-num">19</span><span class="sec-name">Если что-то пошло не так</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-19-1"><span class="b-code">B-19.1</span> Таблица симптомов</a></li>
+<li><a href="#b-19-2"><span class="b-code">B-19.2</span> Если Siril вообще не видит звёзды</a></li>
+<li><a href="#b-19-3"><span class="b-code">B-19.3</span> Если результат «серый и плоский»</a></li>
+<li><a href="#b-19-4"><span class="b-code">B-19.4</span> Если StarNet «съел» туманность</a></li>
+<li><a href="#b-19-5"><span class="b-code">B-19.5</span> Если стык неба и земли всё равно виден</a></li>
+<li><a href="#b-19-6"><span class="b-code">B-19.6</span> Метрики: как понять, что стек удался</a></li>
+</ul>
+</li>
+<li class="nav-sec">
+<div class="sec-row">
+<button class="caret" type="button" aria-label="Развернуть блоки"></button>
+<a class="sec-link" href="#sec-20"><span class="sec-num">20</span><span class="sec-name">Приложения</span></a>
+</div>
+<ul class="nav-blocks">
+<li><a href="#b-20-1"><span class="b-code">B-20.1</span> Глоссарий</a></li>
+<li><a href="#b-20-2"><span class="b-code">B-20.2</span> Источники, по которым сверялись числа</a></li>
+<li><a href="#b-20-3"><span class="b-code">B-20.3</span> Открытые вопросы</a></li>
+<li><a href="#b-20-4"><span class="b-code">B-20.4</span> Индекс блоков</a></li>
+</ul>
+</li>
+</ul>
+  </nav>
+
+  <footer class="side-foot">
+    <a href="audit.html">Аудит источников и структура →</a><button class="print-btn" id="printBtn" type="button">Печать / PDF</button>
+  </footer>
+</aside>
+
+<div class="scrim" id="scrim"></div>
+
+<main class="main">
+  <div class="topbar">
+    <div class="crumbs" id="crumbs"></div>
+    <a class="to-audit" href="audit.html">Аудит источников</a>
+  </div>
+  <article class="doc">
+    <header class="hero">
+<div class="hero-kicker">Полевой гайд · версия 1.3 · 5 декабря 2026</div>
+<h1 class="hero-title">Астроландшафт<br/>без трекера</h1>
+<p class="hero-lede">Млечный Путь, звёздные треки и созвездия на Canon EOS R6 Mark II
+  без экваториальной монтировки: расчёт выдержки, съёмка, калибровка
+  и сборка в Siril до сведения неба с землёй.</p>
+<dl class="hero-facts">
+<div><dt>Камера</dt><dd>Canon EOS R6 Mark II</dd></div>
+<div><dt>Объективы</dt><dd>RF 24mm F1.4L VCM · RF 100mm F2.8L Macro IS USM</dd></div>
+<div><dt>Софт</dt><dd>Siril 1.4.5 · StarNet++ · Photoshop</dd></div>
+<div><dt>Объём</dt><dd>21 раздел · 98 блоков</dd></div>
+</dl>
+<p class="hero-note">Собрано из 19 файлов ИИ-заметок, проверено по документации и пересчитано под R6 II; в 1.1 добавлены питание, роса, окна темноты, треки, панорама, отбраковка и шесть блоков по Siril, в 1.2 — цветность звёзд и HDR-сведение короткого и длинного наборов, в 1.3 — исправлены NPF (строгий vs мягкий), изоинвариантность R6 II и сведены выдержки/ISO между пресетами и B-12.5</p>
+</header>
+
+
+
+
+
+<h2 id="sec-0">0. Как читать гайд</h2>
+<h3 class="block-h" id="b-0-1"><a class="blk-code" href="#b-0-1">B-0.1</a><span class="blk-title">Легенда</span></h3><p class="first-para">В тексте две пометки:</p>
+<ul>
+<li><code class="mark mark-note">✎</code> — авторское примечание или предупреждение о риске.</li>
+<li><code class="mark mark-xref">⧉</code> — перекрёстная ссылка на другой блок.</li>
+</ul>
+<p>Все числа сверены с документацией, калькуляторами и спецификациями; места, где исходные заметки ошибались, уже исправлены прямо в тексте, а полный разбор правок — в файле <a href="audit.html">Аудит источников и структура гайда.md</a>.</p>
+<h3 class="block-h" id="b-0-2"><a class="blk-code" href="#b-0-2">B-0.2</a><span class="blk-title">Как устроены ссылки</span></h3><p class="first-para">Каждый блок имеет код вида <code>B-2.1</code>, а ссылка ведёт на якорь <code>#b-2-1</code>. Так можно ссылаться не только на раздел, но и на конкретный абзац: например, «см. <a href="#b-12-2">B-12.2</a>» откроет ровно тот абзац про GHS. В конце разделов есть строка «Связано» — это карта переходов.</p>
+<h3 class="block-h" id="b-0-3"><a class="blk-code" href="#b-0-3">B-0.3</a><span class="blk-title">Три маршрута</span></h3><p class="first-para">Не читайте всё подряд. Выберите сценарий:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что снимаете</th>
+<th>Идите сразу в</th>
+<th>Что прочитать до выезда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Млечный Путь на 24 мм</td>
+<td><a href="#b-6-1">6.A</a></td>
+<td><a href="#sec-2">2</a>, <a href="#sec-3">3</a>, <a href="#sec-4">4</a>, <a href="#sec-8">8</a></td>
+</tr>
+<tr>
+<td>Звёздные треки на 24 мм</td>
+<td><a href="#b-6-2">6.B</a></td>
+<td><a href="#sec-2">2</a>, <a href="#sec-3">3</a>, <a href="#sec-7">7</a></td>
+</tr>
+<tr>
+<td>Созвездия и Луна на 100 мм</td>
+<td><a href="#b-6-3">6.C</a></td>
+<td><a href="#sec-2">2</a>, <a href="#sec-3">3</a>, <a href="#sec-4">4</a>, <a href="#sec-7">7</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Обработка у всех маршрутов общая: разделы <a href="#sec-9">9</a>–<a href="#sec-17">17</a>. Раздел <a href="#sec-18">18</a> — распечатать и взять с собой.</p>
+<p>⧉ Связано: <a href="audit.html">Аудит источников</a> — что проверено и что исправлено.</p>
+<hr/>
+<h2 id="sec-1">1. Комплект и его пределы</h2>
+<h3 class="block-h" id="b-1-1"><a class="blk-code" href="#b-1-1">B-1.1</a><span class="blk-title">Камера</span></h3><p class="first-para">Canon EOS R6 Mark II: полный кадр 36×24 мм, 24,2 Мп (6000×4000), шаг пикселя ≈6,0 мкм, двухпиксельный автофокус, электронный затвор до 1/16000 с (только в Tv/M), батарея LP-E6NH.</p>
+<p>Что из этого важно для астро:</p>
+<ul>
+<li><strong>Пиксель 6 мкм — крупный.</strong> Это подарок: и свет собирает хорошо, и звёзды «терпит» дольше, чем 45-мегапиксельные матрицы. Все выдержки в разделе <a href="#sec-2">2</a> считаны именно под 6 мкм.</li>
+<li><strong>Второе усиление — на ISO 400.</strong> Здесь скачком падает шум считывания (dual gain). Дальше ISO всё ещё чистит тени, пока около <strong>ISO 6400</strong> не наступает плато изоинвариантности: выше этой точки поднимать ISO уже почти бесполезно для шума, зато режет запас в светах. Поэтому рабочие 1600–2000 — компромисс гистограммы и динамики, а не «второе базовое ISO».</li>
+<li><strong>Уровень чёрного 2048</strong> (14-битный CR3). Пригодится в разделе <a href="#sec-8">8</a> и <a href="#sec-10">10</a>.</li>
+<li><strong>Электронный затвор</strong> убирает вибрацию от срабатывания и экономит ресурс. Для калибровочных кадров тип затвора должен совпадать с лайтами.</li>
+</ul>
+<h3 class="block-h" id="b-1-2"><a class="blk-code" href="#b-1-2">B-1.2</a><span class="blk-title">Объективы: что каждый умеет и где ломается</span></h3>
+<p>Оба объектива — RF, адаптер EF-EOS R не нужен.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Canon RF 24mm F1.4L VCM</th>
+<th>Canon RF 100mm F2.8L Macro IS USM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Роль</td>
+<td>Млечный Путь, треки, широкий пейзаж</td>
+<td>Созвездия, Луна, «сжатая» перспектива</td>
+</tr>
+<tr>
+<td>Рабочая диафрагма</td>
+<td><strong>f/1.8–f/2.0</strong></td>
+<td><strong>f/2.8</strong> (открытая уже резкая)</td>
+</tr>
+<tr>
+<td>Слабое место</td>
+<td>кома и астигматизм по углам на f/1.4</td>
+<td>крошечная ГРИП, чувствительность к сдвигу фокуса</td>
+</tr>
+<tr>
+<td>Резьба фильтра</td>
+<td><strong>67 мм</strong></td>
+<td><strong>67 мм</strong></td>
+</tr>
+<tr>
+<td>Стабилизация</td>
+<td>нет</td>
+<td>есть, на штативе выключать</td>
+</tr>
+<tr>
+<td>Кольцо SA Control</td>
+<td>нет</td>
+<td>есть, держать в 0</td>
+</tr>
+<tr>
+<td>Ограничитель фокуса</td>
+<td>нет</td>
+<td>есть</td>
+</tr>
+<tr>
+<td>Мин. дистанция</td>
+<td>0,24 м</td>
+<td>0,26 м</td>
+</tr>
+<tr>
+<td>Вес</td>
+<td>515 г</td>
+<td>730 г</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> Резьба 67 мм у обоих — значит, один комплект фильтров из <a href="#b-1-4">B-1.4</a> подходит к любому объективу, менять ничего не нужно.</p>
+<h3 class="block-h" id="b-1-3"><a class="blk-code" href="#b-1-3">B-1.3</a><span class="blk-title">Три регулятора на 100 мм, которые портят серию</span></h3><p class="first-para">Перед съёмкой проверьте на корпусе объектива:</p>
+<ol>
+<li><strong>Стабилизатор (IS) — OFF.</strong> На штативе гибридный стабилизатор даёт микросдвиги линзоблока, и на треках появляются разрывы.</li>
+<li><strong>Ограничитель дистанции — 0.5 м – ∞ (или Full).</strong> Чтобы случайно не уехать в макро-зону, откуда в темноте не вернуться.</li>
+<li><strong>Кольцо SA Control — строго в 0, с защёлкой Lock.</strong> Сдвиг кольца рисует мыльные ореолы вокруг звёзд, которые потом не убрать никакой обработкой.</li>
+</ol>
+<h3 class="block-h" id="b-1-4"><a class="blk-code" href="#b-1-4">B-1.4</a><span class="blk-title">Фильтры, пульт, штатив</span></h3>
+<ul>
+<li><strong>NiSi Black Mist 1/4, 67 мм</strong> — диффузия: мягкие ореолы, «киношный» свет, хорош для треков и Луны.</li>
+<li><strong>Walking Way White Pro, 95 мм</strong> — сильная диффузия, ставится вручную перед объективом (резьбы 95 мм на 67 мм нет).</li>
+<li><strong>Walking Way Star Line</strong> — лучевой фильтр, кресты от ярких звёзд. Только на одиночный финальный кадр, см. <a href="#b-7-2">B-7.2</a>.</li>
+<li><strong>JJC BTR-C1</strong> — Bluetooth-спуск, батарейка CR2032, режим 2S удобен для кадра с ручным фильтром.</li>
+<li><strong>Штатив</strong> — главное требование не жёсткость, а отсутствие дрожания на ветру: крюк с грузом и никаких выдвинутых на максимум тонких секций.</li>
+</ul>
+<p><code>?</code> Про пульт и фильтры: процедура спаривания (W+T 3 секунды) и характеристики просветления не проверены по документации производителя. Сверьте с инструкцией.</p>
+<h3 class="block-h" id="b-1-5"><a class="blk-code" href="#b-1-5">B-1.5</a><span class="blk-title">Чего в сумке обычно не хватает</span></h3><p class="first-para">Пробелы исходных заметок, которые стоит закрыть:</p>
+<ul>
+<li><strong>Обогрев объектива</strong> (грелка на USB или хотя бы запасной аккумулятор в кармане): роса убивает серию вернее, чем облака.</li>
+<li><strong>Запасная LP-E6NH</strong> и павербанк: на морозе ёмкость падает на 30–40 %.</li>
+<li><strong>Красный фонарь</strong> и малярный скотч (фиксировать кольцо фокуса).</li>
+<li><strong>Влажная микрофибра</strong> — но не протирать оптику на морозе, иней вернётся.</li>
+</ul>
+<h3 class="block-h" id="b-1-6"><a class="blk-code" href="#b-1-6">B-1.6</a><span class="blk-title">Питание: USB-C, павербанк, мороз</span></h3><p class="first-para">Серия на два-три часа упирается не в ёмкость аккумулятора, а в то, чем камера питается.</p>
+<ul>
+<li>Через USB-C камеру можно питать от USB Power Adapter PD-E1; аккумулятор при этом должен быть вставлен, а зарядка прекращается, как только камера снимает (<a href="https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0040.html">руководство Canon</a>).</li>
+<li>Canon рекомендует павербанки с выходом не ниже 45 Вт; из проверенных там указан Anker PowerCore+ 26800 PD 45W (<a href="https://cam.start.canon/en/H001/supplement_0100.html">Canon</a>).</li>
+<li>Если аккумулятор в камере пуст, адаптер сначала заряжает его и питания не даёт — поэтому в поле всегда вставляйте хотя бы наполовину заряженный.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> Проверка дома занимает двадцать минут: режим M, интервал 6 с, 50 кадров, камера на павербанке. Если заряд не растёт и не падает — связка рабочая. Если камера пишет о разряде — кабель или банк не держат ток.</p>
+<h3 class="block-h" id="b-1-7"><a class="blk-code" href="#b-1-7">B-1.7</a><span class="blk-title">Роса и температура: главная причина испорченных ночей</span></h3><p class="first-para">Влажность убивает серию вернее, чем облака: запотевшая передняя линза не лечится обработкой.</p>
+<ul>
+<li>Смотрите в прогнозе не температуру, а <strong>точку росы</strong>: если она в пределах 2–3 °C от температуры воздуха, оптика запотеет в течение часа.</li>
+<li>Грелку на объектив включайте заранее, на выезде, а не когда линза уже мутная.</li>
+<li>Бленда оттягивает росу: она держит у линзы слой воздуха и мешает влаге оседать. Бленда есть у обоих объективов — не оставляйте её дома.</li>
+<li>Возврат домой: занести камеру в закрытой сумке и дать согреться 2–3 часа, только потом открывать. Иначе конденсат осядет на матрице и внутри объектива.</li>
+<li>В сумке держите силикагель и меняйте его раз в сезон.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> Протирать оптику на морозе бессмысленно: иней вернётся через минуту. Единственный рабочий приём — согреть, а не тереть.</p>
+<p>⧉ Связано: <a href="#sec-3">3</a> — как всё это зашито в пресеты; <a href="#sec-18">18</a> — чек-лист выезда.</p>
+<hr/>
+<h2 id="sec-2">2. Расчёт экспозиции</h2>
+<h3 class="block-h" id="b-2-1"><a class="blk-code" href="#b-2-1">B-2.1</a><span class="blk-title">Выдержка: правило NPF, пересчитанное под R6 II</span></h3><p class="first-para">У правила NPF (Frédéric Michaud / SAH) два режима. Полная формула:</p>
+<p><code>t = k · (16,9·N + 0,10·f + 13,7·p) / (f · cos δ)</code>,</p>
+<p>где N — диафрагма, p — пиксель в мкм, f — фокусное, δ — склонение. Коэффициент <strong>k = 1</strong> — строгий предел (точки на 100 % увеличении, PhotoPills <em>Accurate</em>); <strong>k = 2</strong> — мягкий (лёгкий овал допустим, PhotoPills <em>Default</em>). Упрощённая <code>(35·N + 30·p) / f</code> близка к k ≈ 2 и <strong>не</strong> является строгим пределом.</p>
+<p>Для пикселя 6,0 мкм и δ = 0°:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Объектив</th>
+<th>Диафрагма</th>
+<th>Строгий NPF (k=1)</th>
+<th>Мягкий NPF (k≈2)</th>
+<th>Рабочая выдержка</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 мм</td>
+<td>f/1.4</td>
+<td>4,5 с</td>
+<td>9,0 с</td>
+<td>5–6 с</td>
+<td>максимум света, если углы не важны</td>
+</tr>
+<tr>
+<td>24 мм</td>
+<td><strong>f/1.8</strong></td>
+<td><strong>4,8 с</strong></td>
+<td><strong>9,6 с</strong></td>
+<td><strong>6 с</strong></td>
+<td>основной режим Млечного Пути</td>
+</tr>
+<tr>
+<td>24 мм</td>
+<td>f/2.0</td>
+<td>4,9 с</td>
+<td>9,9 с</td>
+<td>6–7 с</td>
+<td>чище углы, меньше комы</td>
+</tr>
+<tr>
+<td>100 мм</td>
+<td><strong>f/2.8</strong></td>
+<td><strong>1,4 с</strong></td>
+<td><strong>2,8 с</strong></td>
+<td><strong>2 с</strong></td>
+<td>созвездия</td>
+</tr>
+<tr>
+<td>100 мм</td>
+<td>f/4.0</td>
+<td>1,6 с</td>
+<td>3,2 с</td>
+<td>2 с</td>
+<td>если звёзды тянутся по углам</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> Рабочие <strong>6 с</strong> и <strong>2 с</strong> — компромисс: чуть длиннее строгого предела, но заметно короче мягкого. На 100 % просмотре возможен еле заметный овал; на веб и печати его обычно нет. На 10 с (мягкий предел 24 мм) овалы уже видны — это не «65 % от безопасного», а край допуска. Хотите больше света на 24 мм — снимайте больше кадров, а не длиннее 6–7 с.</p>
+<p><code class="mark mark-note">✎</code> Склонение: у Полярной и околополярных звёзд движение по матрице медленнее, <code>cos δ</code> в знаменателе разрешает выдержку в 1,5–2 раза длиннее. Для Млечного Пути у горизонта — наоборот, держитесь ближе к строгому пределу (5 с).</p>
+<h3 class="block-h" id="b-2-2"><a class="blk-code" href="#b-2-2">B-2.2</a><span class="blk-title">Диафрагма: зачем прикрывать 24 мм</span></h3><p class="first-para">На f/1.4 у широкоугольника звёзды по углам превращаются в «птичек» (кома) и «крестики» (астигматизм). Один шаг до f/1.8 убирает почти всё, ещё полшага до f/2.0 — и углы становятся чистыми. Потери света — треть-две трети стопа, компенсируются ISO.</p>
+<p>На 100 мм прикрывать не нужно: f/2.8 уже рабочая, а свет дороже.</p>
+<h3 class="block-h" id="b-2-3"><a class="blk-code" href="#b-2-3">B-2.3</a><span class="blk-title">ISO: как выбрать и чего не делать</span></h3><p class="first-para">Ориентир по гистограмме: фон неба должен стоять на <strong>25–35 % от левого края</strong>, не в самом нуле. Это отрывает слабый сигнал от шума считывания.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сцена</th>
+<th>ISO</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 мм, f/1.8, 6 с</td>
+<td>1600–2000</td>
+<td>dual gain уже с ISO 400; выше 2000 — в основном потеря запаса в светах</td>
+</tr>
+<tr>
+<td>100 мм, f/2.8, 2 с</td>
+<td>3200–6400</td>
+<td>света мало, гистограмма уходит влево</td>
+</tr>
+<tr>
+<td>Треки, 20 с, f/2.0</td>
+<td>400–800</td>
+<td>выдержка длинная, яркость набирается временем</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничение здесь не про «выбитые звёзды»: звезду выбивает выдержка вместе с диафрагмой, а не ISO. Выше 1600 вы теряете запас в светах — ядра ярких звёзд и Луна упираются в потолок, и вернуть их потом нечем. Держите ISO минимально достаточным для гистограммы.</p>
+<p><code class="mark mark-note">✎</code> R6 II почти изоинвариантна <strong>выше ~ISO 6400</strong>: кадр на 6400, осветлённый на +1 стоп, почти не отличается от снятого на 12800. Между 800 и 6400 подъём ISO всё ещё уменьшает вклад шума считывания — «снять на 1600 и вытянуть как 6400» чище не сделает. Поэтому выбирайте ISO по гистограмме и защите светов, а не по мифу об изоинвариантности с ISO 800.</p>
+<h3 class="block-h" id="b-2-4"><a class="blk-code" href="#b-2-4">B-2.4</a><span class="blk-title">Сколько кадров нужно</span></h3><p class="first-para">Улучшение отношения сигнал/шум идёт как √N:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Кадров</th>
+<th>Выигрыш по шуму</th>
+<th>Когда достаточно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>×3,9</td>
+<td>минимум, шумно</td>
+</tr>
+<tr>
+<td>30</td>
+<td>×5,5</td>
+<td>базовый стек 24 мм</td>
+</tr>
+<tr>
+<td>60</td>
+<td>×7,7</td>
+<td>комфорт, можно тянуть тени</td>
+</tr>
+<tr>
+<td>100+</td>
+<td>×10</td>
+<td>100 мм и агрессивное растяжение</td>
+</tr>
+</tbody>
+</table></div>
+<p>Практика: 24 мм — 40–60 кадров по 6 с (4–6 минут), 100 мм — 60–100 по 2 с (2–3,5 минуты).</p>
+<p>⧉ Связано: <a href="#sec-3">3</a> — пресеты под эти числа; <a href="#sec-6">6</a> — сценарии целиком.</p>
+<hr/>
+<h2 id="sec-3">3. Камера: пресеты и меню</h2>
+<h3 class="block-h" id="b-3-1"><a class="blk-code" href="#b-3-1">B-3.1</a><span class="blk-title">Базовые настройки, одинаковые для всех сценариев</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+<th>Где</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Режим</td>
+<td>M</td>
+<td>верхний диск</td>
+</tr>
+<tr>
+<td>Формат</td>
+<td>RAW (не C-RAW)</td>
+<td>красное меню 1</td>
+</tr>
+<tr>
+<td>Затвор</td>
+<td>Electronic</td>
+<td>красное меню 7</td>
+</tr>
+<tr>
+<td>Стабилизатор</td>
+<td>OFF</td>
+<td>красное меню 7</td>
+</tr>
+<tr>
+<td>Шумодав длинных выдержек</td>
+<td>OFF</td>
+<td>красное меню 4</td>
+</tr>
+<tr>
+<td>High ISO NR</td>
+<td>OFF</td>
+<td>красное меню 4</td>
+</tr>
+<tr>
+<td>Баланс белого</td>
+<td>K → 3800–4200 K, не Auto</td>
+<td>красное меню 3</td>
+</tr>
+<tr>
+<td>Яркость экрана</td>
+<td>1–2</td>
+<td>жёлтое меню 2</td>
+</tr>
+<tr>
+<td>MF peaking</td>
+<td>ON, High, красный</td>
+<td>фиолетовое меню AF 3</td>
+</tr>
+<tr>
+<td>Имитация экспозиции</td>
+<td>Enable</td>
+<td>красное меню 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> Баланс белого в RAW не «запекается», но фиксированное значение экономит время и делает серию однородной: все кадры проявляются одинаково, и стек не «плывёт» по цвету.</p>
+<h3 class="block-h" id="b-3-2"><a class="blk-code" href="#b-3-2">B-3.2</a><span class="blk-title">Три пресета C1–C3</span></h3><p class="first-para">Выдержка в C1 — <strong>6 с</strong>: это рабочая точка из <a href="#b-2-1">B-2.1</a>. Строгий NPF здесь ≈4,8 с, мягкий ≈9,6 с; на 10 с овалы уже видны на 100 % увеличении.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>C1 · Млечный Путь</th>
+<th>C2 · Треки</th>
+<th>C3 · Созвездия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Объектив</td>
+<td>24 мм</td>
+<td>24 мм</td>
+<td>100 мм</td>
+</tr>
+<tr>
+<td>Выдержка</td>
+<td><strong>6 с</strong></td>
+<td><strong>20 с</strong></td>
+<td><strong>2 с</strong></td>
+</tr>
+<tr>
+<td>Диафрагма</td>
+<td>f/1.8</td>
+<td>f/2.0</td>
+<td>f/2.8</td>
+</tr>
+<tr>
+<td>ISO</td>
+<td>1600</td>
+<td>800</td>
+<td>3200</td>
+</tr>
+<tr>
+<td>Интервал</td>
+<td>00:00:08</td>
+<td>00:00:22</td>
+<td>00:00:04</td>
+</tr>
+<tr>
+<td>Кадров</td>
+<td>50</td>
+<td>0 (бесконечно)</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Фильтр</td>
+<td>нет</td>
+<td>Black Mist 1/4</td>
+<td>нет (финальный — White Pro / Star Line)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-3-3"><a class="blk-code" href="#b-3-3">B-3.3</a><span class="blk-title">Как сохранить и почему Auto update — Disable</span></h3><p class="first-para">Жёлтое меню (гаечный ключ) → вкладка 5 → Custom shooting mode → Register settings → C1/C2/C3 → OK.</p>
+<p><strong>Auto update set. → Disable.</strong> Иначе любое случайное движение колесом ISO на морозе перезапишет эталон. С Disable достаточно повернуть диск C1 → M → C1, и камера вернёт исходные значения.</p>
+<p><code class="mark mark-note">✎</code> Проверьте после сохранения: поверните на C1, измените ISO, вернитесь на M и снова на C1 — параметры должны вернуться к 6 с / f/1.8 / 1600.</p>
+<h3 class="block-h" id="b-3-4"><a class="blk-code" href="#b-3-4">B-3.4</a><span class="blk-title">Интервалометр: как он считает на самом деле</span></h3><p class="first-para">Canon отсчитывает интервал <strong>от начала одной экспозиции до начала следующей</strong>, а не как паузу после выдержки. Поэтому интервал меньше выдержки означает не «быстро», а «вплотную»: паузы фактически нет, и камера снимает почти непрерывно.</p>
+<p>Практическое правило: <strong>интервал = выдержка + 2 секунды</strong>. Для 6 с это 00:00:08, для 2 с — 00:00:04, для 20 с — 00:00:22. Пауза нужна не для «отдыха» матрицы, а чтобы буфер успевал сбрасывать RAW на карту и чтобы серия не превращалась в сплошную экспозицию.</p>
+<p><code>?</code> Проверьте на своём экземпляре: снимите 5 кадров с интервалом 00:00:01 при выдержке 5 с и посмотрите тайминги в EXIF.</p>
+<h3 class="block-h" id="b-3-5"><a class="blk-code" href="#b-3-5">B-3.5</a><span class="blk-title">Пульт JJC BTR-C1</span></h3><p class="first-para">1. Переключатель на пульте — в <strong>2S</strong> (для кадра с ручным 95-мм фильтром: успеете убрать руку).
+2. Камера: фиолетовое меню → Bluetooth → Enable.
+3. Connect to Wireless Remote → Add a device.
+4. На пульте зажать <strong>W + T</strong> на 3 секунды до мигания светодиода.
+5. В быстром меню выбрать режим спуска «таймер + пульт».</p>
+<p>Лайфхак: заклейте светодиод пульта изолентой — в темноте он даёт блик на фильтр.</p>
+<p>⧉ Связано: <a href="#sec-4">4</a> — фокус; <a href="#sec-8">8</a> — калибровка после серии.</p>
+<hr/>
+<h2 id="sec-4">4. Фокусировка</h2>
+<h3 class="block-h" id="b-4-1"><a class="blk-code" href="#b-4-1">B-4.1</a><span class="blk-title">Алгоритм на 40 секунд</span></h3><p class="first-para">1. <strong>MF</strong> на объективе (на 24 мм — через меню камеры, если нет переключателя).
+2. <strong>Имитация экспозиции ON</strong>, экран на яркость 1–2.
+3. Наведитесь на самую яркую звезду в нужной части неба.
+4. Кнопка лупы → джойстиком рамку на звезду → ещё два нажатия до <strong>15×</strong>.
+5. Крутите кольцо, пока диск не станет минимальной точкой. Признак точного фокуса: вокруг яркой звезды проступают десятки слабых, которых не было в расфокусе.
+6. Пройдите точку резкости на волосок дальше и вернитесь — так вы попадаете в середину, а не в край.</p>
+<h3 class="block-h" id="b-4-2"><a class="blk-code" href="#b-4-2">B-4.2</a><span class="blk-title">Проверка и фиксация</span></h3><p class="first-para">- Снимите контрольный кадр, посмотрите звёзды <strong>в центре и в углах</strong> (на 24 мм на f/1.8 углы — главный индикатор).
+- Закрепите кольцо малярным скотчем. На 100 мм фокус сползает под собственным весом за 5–10 минут.
+- При падении температуры на 5 °C фокус уходит: на длинной серии делайте перефокусировку раз в 40–60 минут.</p>
+<h3 class="block-h" id="b-4-3"><a class="blk-code" href="#b-4-3">B-4.3</a><span class="blk-title">Focus Peaking: когда помогает, а когда мешает</span></h3><p class="first-para"><code class="mark mark-note">✎</code> В полной темноте по звёздам 15× точнее, чем peaking: на ISO 3200–6400 подсветка контуров цепляется за шум. Peaking полезен на ярких звёздах и на Луне — там он экономит время.</p>
+<p>⧉ Связано: <a href="#b-1-3">B-1.3</a> — регуляторы 100 мм; <a href="#sec-19">19</a> — если звёзды мягкие по всему полю.</p>
+<hr/>
+<h2 id="sec-5">5. Планирование сюжета</h2>
+<h3 class="block-h" id="b-5-1"><a class="blk-code" href="#b-5-1">B-5.1</a><span class="blk-title">Инструменты</span></h3><p class="first-para">- <strong>PhotoPills</strong> или <strong>Planit Pro</strong> — AR-режим: наводите телефон на горизонт днём и видите, где будет Орион, Плеяды или Луна в нужный час, плюс рамку кадра под 100 мм.
+- <strong>Stellarium</strong> (бесплатно, Mac/iPhone) — высота объекта над горизонтом, быстрая проверка сезона.</p>
+<h3 class="block-h" id="b-5-2"><a class="blk-code" href="#b-5-2">B-5.2</a><span class="blk-title">Сезоны и высоты</span></h3><p class="first-para"><code class="mark mark-note">✎</code> Все высоты ниже — для 60° с.ш. (Петербург, Карелия). Для 52° с.ш. (Амстердам) прибавьте примерно 8° к кульминации: Орион будет на ~38°, ядро Млечного Пути — заметно выше.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Сезон</th>
+<th>Высота в кульминации (60°)</th>
+<th>Кадр на 100 мм</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Орион (пояс + меч)</td>
+<td>дек–фев</td>
+<td>20–30°</td>
+<td>пояс с M42 — да; всё созвездие — нет</td>
+</tr>
+<tr>
+<td>Плеяды + Альдебаран</td>
+<td>ноя–март</td>
+<td>55–60°</td>
+<td>да, ~14° между ними</td>
+</tr>
+<tr>
+<td>Кассиопея</td>
+<td>круглый год</td>
+<td>30–80°</td>
+<td>да, фигура целиком</td>
+</tr>
+<tr>
+<td>Лебедь (крест)</td>
+<td>июль–октябрь</td>
+<td>60–75°</td>
+<td>да, по вертикали</td>
+</tr>
+<tr>
+<td>Ядро Млечного Пути</td>
+<td>март–октябрь</td>
+<td>10–20°</td>
+<td>нет, это 24 мм</td>
+</tr>
+<tr>
+<td>Луна</td>
+<td>круглый год</td>
+<td>зависит от фазы</td>
+<td>да, крупно</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вертикальное поле 100 мм — <strong>13,7°</strong>, а Бетельгейзе–Ригель — около 18–20°. Целиком Орион не влезает: в кадр попадает пояс с мечом (≈6°) и часть окрестностей. Чтобы собрать всё созвездие, нужен 50–70 мм или панорама из двух кадров.</p>
+<p>Альбирео — «клюв», голова Лебедя; основание креста — Денеб. При кадрировании креста держите Денеб в нижней части рамки.</p>
+<h3 class="block-h" id="b-5-3"><a class="blk-code" href="#b-5-3">B-5.3</a><span class="blk-title">Луна и засветка</span></h3><p class="first-para">- Луна до 30 % — фон неба ещё тёмный, Млечный Путь читается. После 50 % — снимайте Луну и пейзаж, а не звёздное небо.
+- Луна в кадре на 100 мм с Black Mist даёт мягкий ореол вместо «выжженной дырки». Лучшее время — «синий час»: через 20–30 минут после заката в день полнолуния или накануне.
+- Купол засветки от города всегда с одной стороны. Планируйте так, чтобы он был за спиной или уходил в нижний угол, а не в Млечный Путь.</p>
+<p>⧉ Связано: <a href="#sec-7">7</a> — фильтры под каждый сюжет; <a href="#sec-15">15</a> — как убрать засветку у горизонта потом.</p>
+<h3 class="block-h" id="b-5-4"><a class="blk-code" href="#b-5-4">B-5.4</a><span class="blk-title">Окна темноты и календарь Луны</span></h3><p class="first-para">Планировать надо не закат, а конец астрономических сумерек.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сумерки</th>
+<th>Солнце</th>
+<th>Что видно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Гражданские</td>
+<td>−6°</td>
+<td>фон ещё светлый, Млечный Путь не читается</td>
+</tr>
+<tr>
+<td>Навигационные</td>
+<td>−12°</td>
+<td>звёзды есть, слабые детали Млечного Пути теряются</td>
+</tr>
+<tr>
+<td>Астрономические</td>
+<td>−18°</td>
+<td>рабочая темнота</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>На 60° с.ш. в конце мая — июле ночь не доходит до −18°, астрономической темноты нет вовсе: сезон Млечного Пути фактически сжат до августа–апреля. Это надо закладывать в план, а не выяснять на месте.</li>
+<li>Южнее (Амстердам, 52° с.ш.) окно шире на несколько недель, но принцип тот же: смотрите в планировщике строку про конец астрономических сумерек.</li>
+<li>Луна: новолуние плюс-минус четыре дня. Растущая в первой четверти садится до полуночи — удобна для вечерней съёмки; убывающая встаёт ночью и портит утро.</li>
+<li>Прогноз берите по часам: облачность, точка росы и прозрачность на нужный интервал, а не «на ночь» целиком.</li>
+</ul>
+<h3 class="block-h" id="b-5-5"><a class="blk-code" href="#b-5-5">B-5.5</a><span class="blk-title">Место, доступ и безопасность</span></h3><p class="first-para">- Дюны, заповедники и береговые зоны часто закрыты после заката: проверьте правила парка до выезда, штрафы выписывают и ночью.
+- Парковки у побережья закрываются на ночь, а шлагбаум можно объехать только пешком с рюкзаком на 15 кг.
+- У воды учитывайте прилив: точка, сухая в 22:00, к 2:00 может оказаться под водой.
+- Скажите кому-то, куда вы едете и когда вернётесь. Красный фонарь, заряженный телефон, тёплые перчатки без пальцев — обязательный минимум.
+- На популярных площадках не светите белым в сторону чужих камер и не проходите перед объективом: один кадр с фонарём портит чужую серию.</p>
+<hr/>
+<h2 id="sec-6">6. Съёмка: три сценария</h2>
+<h3 class="block-h" id="b-6-1"><a class="blk-code" href="#b-6-1">B-6.1</a><span class="blk-title">Сценарий A — Млечный Путь на 24 мм (стек)</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Действие</th>
+<th>Время</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Приехать засветло, выставить штатив, груз на крюк</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Пресет <strong>C1</strong>, фокус по звезде, скотч на кольцо</td>
+<td>2 мин</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Пробный кадр 6 с, проверить гистограмму и углы</td>
+<td>1 мин</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Серия <strong>50 кадров</strong> по 6 с, интервал 8 с</td>
+<td>7 мин</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Не меняя фокус и диафрагму — <strong>флэты</strong> (20–25)</td>
+<td>3 мин</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Земля: 10–15 кадров по 20–30 с (или на «синем часе» заранее)</td>
+<td>8 мин</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Дарки — по правилу из <a href="#b-8-2">B-8.2</a></td>
+<td>5 мин</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> Землю можно снять и раньше, в сумерках: тогда на ней останется естественный свет, и склейка будет выглядеть правдоподобнее, чем «вытянутые из черноты» камни.</p>
+<h3 class="block-h" id="b-6-2"><a class="blk-code" href="#b-6-2">B-6.2</a><span class="blk-title">Сценарий B — треки на 24 мм</span></h3><p class="first-para">1. Пресет <strong>C2</strong>: 20 с, f/2.0, ISO 800, интервал 22 с.
+2. Направление — не в гущу Млечного Пути, а на участок с редкими яркими звёздами: иначе треки сливаются в кашу.
+3. Серия 20–40 минут непрерывно (60–120 кадров).
+4. Финальный одиночный кадр с Black Mist (или Star Line) — 1–2 штуки, см. <a href="#b-7-2">B-7.2</a>.
+5. Сложение: <strong>не</strong> выравнивать по звёздам. В Siril — Pixel Maximum stacking (<a href="#b-10-5">B-10.5</a>), он рисует треки из неподвижных кадров.</p>
+<p><code class="mark mark-note">✎</code> Дарки для треков полезнее, чем для обычного стека: горячие пиксели на неподвижной матрице превращаются в одинаковые точки на каждом кадре и при Maximum-сложении складываются в «звёздную пыль», которой в небе нет.</p>
+<h3 class="block-h" id="b-6-3"><a class="blk-code" href="#b-6-3">B-6.3</a><span class="blk-title">Сценарий C — созвездия и Луна на 100 мм</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Пресет <strong>C3</strong>: 2 с, f/2.8, ISO 3200</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Фокус по самой яркой звезде на 15×, скотч</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Композиция: наземный объект в 150–200 м (иначе ГРИП не хватит)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Серия 80 кадров, интервал 4 с</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Отдельно земля: 10 кадров с перефокусировкой на объект, если он ближе 150 м</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Финальный кадр с White Pro 95 мм (руками) и/или Star Line</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> ГРИП на 100 мм f/2.8: гиперфокал ≈119 м. Всё, что ближе 60–70 м, уже нерезкое при фокусе на бесконечность — такой передний план снимайте отдельным кадром.</p>
+<h3 class="block-h" id="b-6-4"><a class="blk-code" href="#b-6-4">B-6.4</a><span class="blk-title">Что делать сразу после серии</span></h3><p class="first-para">Не сходя с места, не меняя фокус, диафрагму и ISO:
+1. <strong>Флэты</strong> — 20–25 кадров через белый экран планшета и 1–2 слоя белой ткани.
+2. <strong>Дарки</strong> — если по правилу <a href="#b-8-2">B-8.2</a> они нужны: 20–30 кадров с крышкой, теми же выдержкой и ISO.
+3. <strong>Bias</strong> — не нужны, если используете синтетический <code>=2048</code> (<a href="#b-8-3">B-8.3</a>).</p>
+<p>⧉ Связано: <a href="#sec-8">8</a> — полная таблица калибровки; <a href="#sec-18">18</a> — чек-лист.</p>
+<h3 class="block-h" id="b-6-5"><a class="blk-code" href="#b-6-5">B-6.5</a><span class="blk-title">Треки: арифметика серии</span></h3><p class="first-para">Длину трека задаёт суммарное время, а не число кадров. Небо поворачивается на 15° в час, то есть на 0,25° в минуту.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Суммарная выдержка</th>
+<th>Длина дуги</th>
+<th>Как выглядит на 24 мм</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 мин</td>
+<td>2,5°</td>
+<td>короткие штрихи, читается рисунок созвездия</td>
+</tr>
+<tr>
+<td>20 мин</td>
+<td>5°</td>
+<td>уверенные дуги, кадр уже «про треки»</td>
+</tr>
+<tr>
+<td>40 мин</td>
+<td>10°</td>
+<td>плотные дуги, фон заметно ярче</td>
+</tr>
+<tr>
+<td>60 мин и больше</td>
+<td>15°</td>
+<td>почти замкнутые окружности вокруг Полярной</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>20 с на кадр при f/2.0 и ISO 800, пауза 2 с: 20 минут неба — это 60 кадров, около 22 минут реального времени.</li>
+<li>Дарки здесь обязательны: горячие пиксели на неподвижной матрице складываются в одинаковые точки и превращаются в «звёзды», которых нет.</li>
+<li>Земля: при сложении по максимуму она не размывается, а накапливает свет и выгорает. Снимайте её отдельным коротким кадром и подставляйте маской.</li>
+<li>Кадрирование: Полярная в кадре даёт концентрические дуги, без неё — почти прямые штрихи. Для 100 мм дуги настолько пологие, что кадр читается как «смазанные звёзды», а не как треки.</li>
+</ul>
+<h3 class="block-h" id="b-6-6"><a class="blk-code" href="#b-6-6">B-6.6</a><span class="blk-title">Панорама и мозаика</span></h3><p class="first-para">Панорама решает две задачи сразу: поле и шум после кадрирования. Для 24 мм это способ получить кадр «шире, чем объектив», для 100 мм — единственный способ собрать Орион целиком.</p>
+<ul>
+<li>Перекрытие панелей 25–30 %: меньше — склейка не найдёт общие звёзды, больше — теряете время.</li>
+<li>Снимайте панелями по 30–60 кадров, между панелями не меняйте фокус, диафрагму и ISO. Фокус проверяйте на каждой панели.</li>
+<li>Порядок обхода — змейкой по строкам, с возвратом в исходную точку по горизонту: так проще не потерять ориентацию в темноте.</li>
+<li>Землю снимайте либо на каждую панель, либо одной широкой панорамой отдельно — потом подставите маской.</li>
+<li>Склейка в Siril: каждую панель platesolve с SIP, затем астрометрическая регистрация и сложение с опцией сшивки, расстоянием сглаживания границ и нормализацией по перекрытиям (<a href="https://siril.org/tutorials/mosaics/">туториал по мозаикам</a>).</li>
+<li>Если панели уже растянуты, проще склеить их в Photoshop (Photomerge), но яркость по перекрытиям придётся выравнивать вручную.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> Градиент засветки снимайте после склейки, по общей панораме: на отдельной панели фон экстраполируется по маленькой площади и «съедает» сигнал на стыке.</p>
+<h3 class="block-h" id="b-6-7"><a class="blk-code" href="#b-6-7">B-6.7</a><span class="blk-title">Таймлапс из той же серии</span></h3><p class="first-para">Материал для ролика уже снимается интервалометром — достаточно не мешать.</p>
+<ul>
+<li>Не менять настройки и кадрирование в середине: одна смена ISO или диафрагмы даёт видимый скачок яркости.</li>
+<li>Интервал 8–20 с; для плавности при 24–30 кадрах в секунду нужно соответственно 24–30 снимков на секунду ролика.</li>
+<li>Экспозиция только ручная: авто-ISO на таймлапсе даёт «дыхание» яркости.</li>
+<li>Складывать кадры не нужно: последовательность собирается в видео напрямую, а если снимали RAW для стека — те же файлы годятся и для ролика.</li>
+<li>Штатив не трогать, перед камерой не ходить, фонарь не включать в кадре.</li>
+</ul>
+<hr/>
+<h2 id="sec-7">7. Фильтры</h2>
+<h3 class="block-h" id="b-7-1"><a class="blk-code" href="#b-7-1">B-7.1</a><span class="blk-title">Что делает каждый фильтр</span></h3><p class="first-para">- <strong>Black Mist 1/4</strong> — размывает яркие точки в мягкое свечение, снижает микроконтраст. На треках даёт широкие «неоновые» полосы; на Луне — киношный ореол.
+- <strong>White Pro 95 мм</strong> — сильнее, «сказочнее»; ставится руками, резьбы нет.
+- <strong>Star Line</strong> — дифракционные лучи. На 100 мм они тонкие и аккуратные, на 24 мм грубее.</p>
+<h3 class="block-h" id="b-7-2"><a class="blk-code" href="#b-7-2">B-7.2</a><span class="blk-title">Правило одного кадра</span></h3><p class="first-para">Лучевой фильтр <strong>никогда не ставится на всю серию</strong>. При выравнивании по звёздам Siril поворачивает каждый кадр вслед за небом, и кресты накладываются веером — получается грязное пятно.</p>
+<p>Схема: серия на чистом объективе → 1–2 финальных кадра с фильтром → в Photoshop этот кадр ложится слоем в режиме <strong>Lighten</strong> с подрезанной точкой чёрного (<a href="#b-16-2">B-16.2</a>).</p>
+<h3 class="block-h" id="b-7-3"><a class="blk-code" href="#b-7-3">B-7.3</a><span class="blk-title">Бутерброд: порядок и почему так</span></h3><p class="first-para">Порядок от объектива наружу: <strong>сначала Star Line, потом диффузия</strong>.</p>
+<ul>
+<li>Star Line формирует чёткие лучи от точечного источника.</li>
+<li>Диффузия поверх мягко «окутывает» и звезду, и лучи.</li>
+<li>В обратном порядке диффузия размывает звезду в пятно до того, как свет дойдёт до сетки, и лучи получаются тусклыми или не появляются вовсе.</li>
+</ul>
+<p>Технически: Star Line накручен на 67 мм, White Pro 95 мм просто прикладывается вплотную на время экспозиции (2–4 с — вполне реально).</p>
+<h3 class="block-h" id="b-7-4"><a class="blk-code" href="#b-7-4">B-7.4</a><span class="blk-title">Экспозиция и угол</span></h3><p class="first-para">- Два стекла и рассеяние съедают свет: <code class="mark mark-note">✎</code> поднимите ISO на 1 стоп на финальном кадре или просто проверьте гистограмму. Ориентир 0,3–0,5 стопа годится лишь для прикидки — точную цифру даёт гистограмма, она зависит от конкретных фильтров.
+- Угол лучей: поверните оправу на <strong>30–45°</strong> к горизонту. Строго вертикальный «плюс» режет кадр пополам и спорит с деревьями.
+- Иней: лазерная гравировка Star Line собирает влагу мгновенно. Держите фильтр в тепле до последнего момента.</p>
+<p>⧉ Связано: <a href="#sec-16">16</a> — как накладывать; <a href="#sec-19">19</a> — если лучи «двоятся».</p>
+<hr/>
+<h2 id="sec-8">8. Калибровочные кадры</h2>
+<h3 class="block-h" id="b-8-1"><a class="blk-code" href="#b-8-1">B-8.1</a><span class="blk-title">Сводная таблица</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lights</th>
+<th>Darks</th>
+<th>Flats</th>
+<th>Bias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Что</td>
+<td>звёздное небо</td>
+<td>крышка, темнота</td>
+<td>ровный белый экран</td>
+<td>крышка, темнота</td>
+</tr>
+<tr>
+<td>Когда</td>
+<td>в поле</td>
+<td>сразу после серии, та же температура</td>
+<td>сразу после серии, не меняя фокус</td>
+<td>не нужны (см. B-8.3)</td>
+</tr>
+<tr>
+<td>Диафрагма</td>
+<td>f/1.8 / f/2.8</td>
+<td>любая</td>
+<td><strong>как у лайтов</strong></td>
+<td>любая</td>
+</tr>
+<tr>
+<td>Выдержка</td>
+<td>6 с / 2 с</td>
+<td><strong>как у лайтов</strong></td>
+<td>по гистограмме в центр</td>
+<td>1/8000–1/16000</td>
+</tr>
+<tr>
+<td>ISO</td>
+<td>1600 / 3200</td>
+<td><strong>как у лайтов</strong></td>
+<td>100–800</td>
+<td>как у лайтов</td>
+</tr>
+<tr>
+<td>Фокус</td>
+<td>∞</td>
+<td>не важно</td>
+<td><strong>∞ и та же ориентация</strong></td>
+<td>не важно</td>
+</tr>
+<tr>
+<td>Кадров</td>
+<td>50 / 80</td>
+<td>20–30</td>
+<td>20–25</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-8-2"><a class="blk-code" href="#b-8-2">B-8.2</a><span class="blk-title">Дарки: когда да, когда нет</span></h3><p class="first-para">Единого ответа нет: на коротких выдержках при прохладной погоде дарки не нужны, а если матрица нагрелась за серию — без них кадры не совпадут по температуре.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Условие</th>
+<th>Дарки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 с, ISO 1600, температура ниже +15 °C, 50 кадров</td>
+<td><strong>не нужны</strong> — тепловой шум пренебрежим, смещение звёзд работает как дизеринг</td>
+</tr>
+<tr>
+<td>20 с (треки), любая температура</td>
+<td><strong>нужны</strong> — горячие пиксели на неподвижной матрице складываются в артефакты</td>
+</tr>
+<tr>
+<td>Жара +20 °C и выше</td>
+<td><strong>нужны</strong> — темновой ток растёт экспоненциально</td>
+</tr>
+<tr>
+<td>Агрессивное растяжение теней (HDR, пылевые облака)</td>
+<td><strong>желательны</strong> — экономят нервы на постобработке</td>
+</tr>
+<tr>
+<td>Температура матрицы заметно выросла за серию</td>
+<td><strong>нужны</strong>, иначе дарки не совпадут по температуре</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-8-3"><a class="blk-code" href="#b-8-3">B-8.3</a><span class="blk-title">Bias: синтетический вместо серии</span></h3><p class="first-para"><strong>2048 — это ADU 14-битного файла</strong>, а не результат пересчёта в 16-битную шкалу: линейный пересчёт дал бы 8192. В Siril вводится <code>=2048</code> — значение верное, ошибка была только в объяснении его происхождения.</p>
+<p>В Siril вместо папки <code>biases</code> в поле выбора файла вводится <code>=2048</code>. Это официально рекомендованный способ: смещение на современных матрицах почти постоянно, и синтетический bias не добавляет шума, в отличие от реальных кадров.</p>
+<p><code>?</code> Проверьте на своём экземпляре: снимите дарк 1/8000 и посмотрите медиану в статистике. Должно быть ≈2048; если нет — используйте своё число.</p>
+<h3 class="block-h" id="b-8-4"><a class="blk-code" href="#b-8-4">B-8.4</a><span class="blk-title">Флэты: обязательны для 24 мм</span></h3><p class="first-para">Виньетирование на f/1.8–2.0 сильное, и без флэтов углы после сложения темнеют. Съёмка: планшет или ноутбук с белым экраном, 1–2 слоя белой ткани, фокус на ∞, диафрагма как у лайтов, ориентация кадра та же.</p>
+<p>Проверка: откройте мастер-флэт, статистика → <strong>Max</strong>. Если 65535 (или 1.0) — центр пересвечен, такой флэт бесполезен, укоротите выдержку. Норма — 25000–45000 по среднему и Max ниже 60000.</p>
+<p>Признак плохого флэта: полосы, «зебра», яркое пятно с краю. Такой кадр перенесёт свои дефекты на небо.</p>
+<h3 class="block-h" id="b-8-5"><a class="blk-code" href="#b-8-5">B-8.5</a><span class="blk-title">Библиотека мастер-кадров</span></h3><p class="first-para">Флэты и bias можно один раз сложить в мастер-файлы и хранить по схеме:</p>
+<pre><code>Astro_Masters/
+  R6m2_master_flat_24mm_f1.8.fit
+  R6m2_master_flat_100mm_f2.8.fit
+  R6m2_master_bias.fit
+</code></pre>
+<p>Дарки так хранить почти бессмысленно: они привязаны к температуре и выдержке. Держите только набор для треков (20 с, ISO 800) по двум-трём температурам, если снимаете их регулярно.</p>
+<p>⧉ Связано: <a href="#sec-10">10</a> — как это применить в Siril; <a href="#sec-19">19</a> — если после калибровки углы стали светлыми.</p>
+<hr/>
+<h2 id="sec-9">9. Пайплайн: что где делать</h2>
+<h3 class="block-h" id="b-9-1"><a class="blk-code" href="#b-9-1">B-9.1</a><span class="blk-title">Главное решение: один инструмент на этап</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Инструмент</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Калибровка, регистрация, сложение</td>
+<td><strong>Siril</strong></td>
+<td>бесплатно, нативно читает CR3, точная астрономическая математика</td>
+</tr>
+<tr>
+<td>Линейная обработка (градиент, цвет)</td>
+<td><strong>Siril</strong></td>
+<td>RBF/GraXpert, SPCC, GHS</td>
+</tr>
+<tr>
+<td>Разделение звёзд</td>
+<td><strong>Siril + StarNet++</strong></td>
+<td>встроенный вызов, маска звезды в комплекте</td>
+</tr>
+<tr>
+<td>HDR неба</td>
+<td><strong>Siril</strong> (GHS / HDR_Multiscale)</td>
+<td>работает в 32-битном линейном виде</td>
+</tr>
+<tr>
+<td>HDR земли и маски</td>
+<td><strong>Photoshop</strong></td>
+<td>Blend If, кисти, локальные маски</td>
+</tr>
+<tr>
+<td>Сведение неба и земли</td>
+<td><strong>Photoshop</strong></td>
+<td>маска по каналу, контроль каймы</td>
+</tr>
+<tr>
+<td>Финальный цвет</td>
+<td><strong>Photoshop / Camera Raw</strong></td>
+<td>привычные инструменты</td>
+</tr>
+</tbody>
+</table></div>
+<p>Основной маршрут — Siril, Photoshop только для сборки. <strong>Starry Landscape Stacker</strong> (macOS, платная) остаётся опцией, если нужен автоматический «freeze ground», но она принимает TIFF/JPEG и потому ломает единый RAW-пайплайн; <strong>StarStaX</strong> — отдельная ветка для треков, к этому маршруту не относится.</p>
+<h3 class="block-h" id="b-9-2"><a class="blk-code" href="#b-9-2">B-9.2</a><span class="blk-title">Схема файлов</span></h3>
+<pre><code>Проект/
+  lights/  darks/  flats/  biases/     ← для скрипта OSC_Preprocessing
+  process/                             ← временные файлы, удалять после
+  result.fit                           ← стек неба
+  ground.fit                           ← стек земли
+  sky_16bit.tif  fg_long.tif  fg_short.tif
+  sky_final.tif  fg_final.tif
+  final.psd  final.tif  final_web.jpg
+</code></pre>
+<h3 class="block-h" id="b-9-3"><a class="blk-code" href="#b-9-3">B-9.3</a><span class="blk-title">Порядок, если коротко</span></h3><p class="first-para">1. Siril: конвертация → калибровка → регистрация → сложение → 16-битный TIFF.
+2. Siril: градиент → SPCC → (HDR) → GHS → StarNet2 → обработка starless → возврат звёзд.
+3. Земля: два стека → HDR-склейка (Pixel Math или Blend If).
+4. Photoshop: земля + небо по маске → слой с фильтром → финальный цвет.</p>
+<p>⧉ Связано: <a href="#sec-10">10</a> — шаги 1; <a href="#sec-11">11</a>–<a href="#sec-13">13</a> — шаги 2; <a href="#sec-14">14</a>–<a href="#sec-17">17</a> — шаги 3–4.</p>
+<h3 class="block-h" id="b-9-4"><a class="blk-code" href="#b-9-4">B-9.4</a><span class="blk-title">Отбраковка до сложения</span></h3><p class="first-para">Дешевле всего улучшить результат до того, как открыть Siril.</p>
+<ul>
+<li>Три прохода: беглый просмотр всех кадров на 100 % (смаз), затем проверка углов (кома и потянутые звёзды), затем поиск облаков, следов самолётов и спутников.</li>
+<li>Нормально выбросить 20–30 % серии. Стоять на своём: 50 чистых кадров лучше 100 с браком.</li>
+<li>Сравните первый и последний кадр: если фокус уехал, смотрите всю серию заново, а не только конец.</li>
+<li>Инструменты: FastRawViewer, Bridge или просто быстрое превью в Siril. Кадры удаляйте из последовательности, а не с диска — до финального стека их лучше сохранить.</li>
+<li>Кадр с пролётом спутника не обязательно выбрасывать: при сложении с сигма-клиппингом одиночный трек обычно убирается сам, но если он прошёл через яркую звезду — выбрасывайте.</li>
+</ul>
+<hr/>
+<h2 id="sec-10">10. Siril: от RAW до стека</h2>
+<h3 class="block-h" id="b-10-1"><a class="blk-code" href="#b-10-1">B-10.1</a><span class="blk-title">Два способа начать</span></h3><p class="first-para"><strong>Автоматический (скрипт).</strong> Папки <code>lights</code>, <code>darks</code>, <code>flats</code>, <code>biases</code> в рабочем каталоге → Scripts → <code>OSC_Preprocessing</code>. Скрипт откалибрует, выровняет и сложит сам.</p>
+<p><code class="mark mark-note">✎</code> Скрипт требует, чтобы в каждой используемой папке был хотя бы один файл; пустая папка = ошибка. Если дарков нет — используйте вариант без них, если нет флэтов — вариант <code>WithoutFlat</code>.</p>
+<p><strong>Ручной (точнее).</strong> Conversion → Calibration → Registration → Stacking. Дольше на минуту, зато видно каждый шаг и можно вставить синтетический bias.</p>
+<h3 class="block-h" id="b-10-2"><a class="blk-code" href="#b-10-2">B-10.2</a><span class="blk-title">Конвертация</span></h3><p class="first-para">1. Домик (рабочий каталог) → папка проекта.
+2. Вкладка <strong>Conversion</strong> → добавить CR3 → имя последовательности <code>sky</code>.
+3. Галочка <strong>Debayer</strong> — обязательно, иначе получите ч/б мозаику.
+4. Точность — <strong>32-bit float</strong>.
+5. Convert.</p>
+<h3 class="block-h" id="b-10-3"><a class="blk-code" href="#b-10-3">B-10.3</a><span class="blk-title">Калибровка</span></h3><p class="first-para">Вкладка <strong>Calibration</strong>:
+- <strong>Use bias</strong> → в поле вместо файла ввести <code>=2048</code>.
+- <strong>Use flat</strong> → мастер-флэт.
+- <strong>Use dark</strong> → если по <a href="#b-8-2">B-8.2</a> он нужен.
+- <strong>Debayer</strong> — включить (если не делали на конвертации).
+- Start calibration → последовательность <code>pp_light_</code>.</p>
+<h3 class="block-h" id="b-10-4"><a class="blk-code" href="#b-10-4">B-10.4</a><span class="blk-title">Регистрация</span></h3><p class="first-para">- <strong>24 мм:</strong> метод <strong>Global Star Alignment</strong>, включить <strong>SIP / дисторсию порядка 2–3</strong> — иначе углы широкоугольника не совпадут. Если земля занимает больше трети кадра, выделите область чистого неба и включите <strong>Match stars in selection / Register in selection</strong>.
+- <strong>100 мм:</strong> Global Star Alignment, SIP 1–2 достаточно.
+- Go register.</p>
+<p><code class="mark mark-note">✎</code> Если Siril не находит звёзды — откройте Dynamic PSF и подберите порог так, чтобы детектировалось 20+ звёзд, затем повторите регистрацию.</p>
+<h3 class="block-h" id="b-10-5"><a class="blk-code" href="#b-10-5">B-10.5</a><span class="blk-title">Сложение неба</span></h3><p class="first-para">- Метод: <strong>Average stacking with rejection</strong>.
+- Отбраковка: <strong>Winsorized Sigma Clipping</strong>, sigma low/high 3.0/3.0.
+- Нормализация: <strong>Additive with scaling</strong> — спасает от изменения дымки за серию.
+- Start stacking → <code>sky_stack.fit</code>.</p>
+<p><code class="mark mark-note">✎</code> Для треков метод другой: <strong>Pixel Maximum</strong> — он оставляет самый яркий пиксель из серии, и треки складываются в непрерывные линии. Регистрацию при этом не делают.</p>
+<h3 class="block-h" id="b-10-6"><a class="blk-code" href="#b-10-6">B-10.6</a><span class="blk-title">Сложение земли</span></h3><p class="first-para">Кадры земли не должны выравниваться по звёздам — иначе земля «поплывёт». Два пути:</p>
+<ol>
+<li><strong>Штатив не сдвигался:</strong> конвертировать землю отдельной последовательностью и сложить через Stacking без регистрации (Average или Median).</li>
+<li><strong>Штатив сдвинулся на пару пикселей:</strong> Registration → <strong>Image Pattern Alignment (planetary – full disk)</strong> — это выравнивание только сдвигом по кросс-корреляции, звёзды оно не ищет. Затем Stacking.</li>
+</ol>
+<p><code class="mark mark-note">✎</code> Image Pattern Alignment — метод для планет, но для земли он подходит лучше всего: он не пытается вращать кадр и не «уводит» горизонт.</p>
+<p>⧉ Связано: <a href="#sec-8">8</a> — что подкладывать; <a href="#sec-11">11</a> — что делать со стеком дальше; <a href="#sec-19">19</a> — если земля смазана.</p>
+<h3 class="block-h" id="b-10-7"><a class="blk-code" href="#b-10-7">B-10.7</a><span class="blk-title">Несколько ночей в один стек</span></h3><p class="first-para">- Все ночи складываются в одну последовательность, но калибровка должна соответствовать своим кадрам: либо мастер-кадры на каждую ночь, либо одна температура и одна выдержка.
+- Опорный кадр — лучший по FWHM, а не первый попавшийся. Регистрация всех ночей идёт к нему.
+- Поворот камеры между ночами глобальная регистрация по звёздам переживёт, но поле должно пересекаться: иначе после сложения останется узкая полоса.
+- Не смешивайте в одном стеке разные ISO и выдержки: нормализация выровняет яркость, но шум и глубина теней будут разными, и слабый материал потянет за собой сильный.
+- Перед сложением проверьте, что все ночи дают одинаковый фон по цвету: разный баланс белого в RAW не «запекается», но разная засветка и дымка — вполне.</p>
+<h3 class="block-h" id="b-10-8"><a class="blk-code" href="#b-10-8">B-10.8</a><span class="blk-title">Drizzle: когда он действительно нужен</span></h3><p class="first-para">Drizzle повышает эффективное разрешение за счёт субпиксельных сдвигов между кадрами; в Siril он появился в версии 1.4 (<a href="https://siril.org/download/2025-12-05-siril-1-4-0/">release notes</a>).</p>
+<ul>
+<li>Смысл есть там, где сэмплинг недостаточный: 24 мм на пикселе 6 мкм — как раз такой случай, звёзды занимают меньше пикселя.</li>
+<li>Нужны две вещи: много кадров и дизеринг, то есть небольшие сдвиги между кадрами. Без сдвигов drizzle не даёт ничего, кроме интерполяции.</li>
+<li>Цена: 2× drizzle — это 4× пикселей, то есть вчетверо больше памяти, диска и времени на каждый шаг обработки.</li>
+<li>На земле выигрыша не будет: она снята одиночным кадром и в drizzle не участвует.</li>
+<li>Сравнивайте честно: тот же стек с drizzle и без, один и тот же просмотр на 100 %. Если разницы не видно — не тратьте ресурсы.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> Drizzle не заменяет фокус. Если звёзды в одиночном кадре — черточки, никакой алгоритм их не соберёт обратно.</p>
+<h3 class="block-h" id="b-10-9"><a class="blk-code" href="#b-10-9">B-10.9</a><span class="blk-title">Файлы, диск и порядок в рабочем каталоге</span></h3><p class="first-para">- 100 кадров RAW по 30 МБ — это 3 ГБ, плюс intermediate-копии <code>pp_</code> и <code>r_</code>: спокойно 10–15 ГБ на сессию. Рабочий каталог держите на быстром диске.
+- Промежуточные результаты сохраняйте в 32-битном FITS, а не в 8/16-битном TIFF: иначе теряете запас на растяжение.
+- Имена сессий: дата, объектив, диафрагма, выдержка, ISO. Через месяц вы не вспомните, что было в папке <code>night2</code>.
+- Файл <code>.seq</code> не удаляйте до конца обработки: он хранит список кадров и результаты регистрации.
+- Один каталог — одна сессия. Смешанные каталоги приводят к тому, что скрипт обрабатывает не то, что вы думаете.</p>
+<hr/>
+<h2 id="sec-11">11. Siril: линейный этап</h2>
+<h3 class="block-h" id="b-11-1"><a class="blk-code" href="#b-11-1">B-11.1</a><span class="blk-title">Кадрирование и фон</span></h3><p class="first-para">1. Обрезать края: рамка → правый клик → Crop. После регистрации по краям всегда есть чёрные полосы.
+2. <strong>Извлечение фона</strong>: RBF (или GraXpert-AI) → Generate → убрать точки, попавшие на Млечный Путь и на землю → Compute → Apply.
+3. Сглаживание 0.6–0.7: алгоритм плавно экстраполирует градиент вниз, не срезая пылевые облака у горизонта.</p>
+<p>Точки у самой линии горизонта — главная ошибка: градиент там экстраполируется, а не измеряется, и вместе с засветкой срезается нижний Млечный Путь. Держите их в небе, на чистом фоне, и отдельно — на земле.</p>
+<h3 class="block-h" id="b-11-2"><a class="blk-code" href="#b-11-2">B-11.2</a><span class="blk-title">Калибровка цвета (SPCC)</span></h3><p class="first-para">Инструменты → Астрометрия → найти координаты (фокус 24 или 100, пиксель 5.98, для 24 мм включить SIP) → затем SPCC.</p>
+<p><code>?</code> Сенсора «Canon EOS R6 Mark II» может не быть в базе. Тогда выберите ближайший по спектральной чувствительности сенсор или автоопределение по заголовку и сравните результат на нейтральных звёздах.</p>
+<h3 class="block-h" id="b-11-3"><a class="blk-code" href="#b-11-3">B-11.3</a><span class="blk-title">Зелёный шум</span></h3><p class="first-para">Если фон уходит в зелень — Обработка → Удаление зелёного шума (SCNR). Деликатно: 0.8–1.0, чтобы не вывернуть цвет пылевых облаков.</p>
+<p><code class="mark mark-note">✎</code> До растяжения не трогайте насыщенность и контраст: в линейном виде они выглядят «ни на что не похоже», и легко перебрать.</p>
+<p>⧉ Связано: <a href="#sec-12">12</a> — растяжение; <a href="#b-15-1">B-15.1</a> — подавление засветки у горизонта после сборки.</p>
+<h3 class="block-h" id="b-11-4"><a class="blk-code" href="#b-11-4">B-11.4</a><span class="blk-title">Деконволюция: осторожно и на линейном этапе</span></h3><p class="first-para">Деконволюция пытается обратить смаз, оценивая функцию рассеяния точки (PSF) (<a href="https://siril.readthedocs.io/en/stable/processing/deconvolution.html">документация</a>). Задача некорректная: гарантии улучшения нет.</p>
+<ul>
+<li>PSF: слепое оценивание методом ℓ₀ — обычный выбор; PSF по звёздам годится <strong>только для линейного изображения</strong> и требует примерно десяти ярких ненасыщенных звёзд ближе к центру на ровном фоне.</li>
+<li>Для звёздных полей берите Richardson–Lucy. Начинайте с одной-двух итераций: слишком много даёт шум и кольца вокруг звёзд.</li>
+<li>Регуляризация: меньше alpha — глаже результат, больше alpha — детальнее, но с шумом. Для шумных кадров уменьшайте lambda.</li>
+<li>Сначала лёгкий шумодав, потом деконволюция: для фона документация советует Anscombe VST с модуляцией 50–60 %.</li>
+<li>На 24 мм польза ограничена (сильный недосэмплинг), на 100 мм видна по звёздам и Луне.</li>
+<li>Подбирать параметры удобнее на ROI, а не на полном кадре.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> После деконволюции не тяните контраст агрессивно: кольца и шум, которые она добавила, вылезут первыми.</p>
+<h3 class="block-h" id="b-11-5"><a class="blk-code" href="#b-11-5">B-11.5</a><span class="blk-title">Как проверить, что фон действительно выровнен</span></h3><p class="first-para">- Посмотрите статистику фона: медиана близка к нулю, а разброс по кадру однородный.
+- Сделайте злую растяжку (autostretch или сильный GHS) и обойдите четыре угла, центр и линию горизонта: не должно быть тёмных пятен, ступенек и ореолов вокруг ярких объектов.
+- Тёмное пятно на месте туманности или Млечного Пути означает, что точка попала на объект: уберите её и пересчитайте.
+- Сравните до и после покадрово, а не по памяти: разница в градиенте на глаз почти не видна, пока не поставишь рядом.
+- Если градиент остался, второй проход с меньшим сглаживанием часто помогает лучше, чем агрессивные настройки первого.</p>
+<hr/>
+<h2 id="sec-12">12. Siril: растяжение и HDR неба</h2>
+<h3 class="block-h" id="b-12-1"><a class="blk-code" href="#b-12-1">B-12.1</a><span class="blk-title">GHS: два прохода</span></h3><p class="first-para">Открыть GHS, поставить SP на среднюю яркость Млечного Пути.</p>
+<ul>
+<li><strong>Проход 1 — поднять фон:</strong> D ≈ 2.0–3.5, b ≈ 2.0–4.0. Пик гистограммы должен уехать от левого края на 15–20 %.</li>
+<li><strong>Проход 2 — контраст:</strong> SP сдвинуть к пику фона, D ≈ 1.0–1.5, точку чёрного поджать, но не срезать левый склон.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> HP (Highlight Protection) — главный ползунок против «выжженных» ядер: он ограничивает верх, пока вы тянете середину.</p>
+<h3 class="block-h" id="b-12-2"><a class="blk-code" href="#b-12-2">B-12.2</a><span class="blk-title">HDR-компрессия</span></h3><p class="first-para">Готовое растянутое изображение → HDR_Multiscale (вейвлеты) сжимает динамический диапазон ярких областей и проявляет пылевые волокна.</p>
+<p><strong>HDR_Multiscale.py</strong> и <strong>Statistical_Stretch.py</strong> — сторонние скрипты (Seti Astro и др.), в стандартный набор Siril 1.4 они не входят: их ставят отдельно и указывают папку скриптов в настройках.</p>
+<h3 class="block-h" id="b-12-3"><a class="blk-code" href="#b-12-3">B-12.3</a><span class="blk-title">Альтернатива без скриптов</span></h3><p class="first-para">Если не хочется ставить стороннее: GHS с HP + Curves Transformation (S-кривая в ROI) дают 80 % результата. Для Млечного Пути этого обычно достаточно.</p>
+<p>⧉ Связано: <a href="#sec-13">13</a> — звёзды; <a href="#sec-19">B-19</a> — если ядро «пережжено».</p>
+<h3 class="block-h" id="b-12-4"><a class="blk-code" href="#b-12-4">B-12.4</a><span class="blk-title">Autostretch, Histogram, GHS: что когда</span></h3><p class="first-para">- <strong>Autostretch</strong> — только просмотр. Это экранная растяжка для оценки кадра, в файл она не пишется.
+- <strong>Histogram Transformation</strong> — быстрый базовый вариант: хорошо для земли и финальных кадров, где не нужен точный контроль.
+- <strong>GHS</strong> — основной инструмент для неба: две точки, D и защита светов, позволяет тянуть фон, не убивая ядра.
+- <strong>Curves Transformation</strong> — локальные правки после GHS: убрать провал в тенях, придавить пересвет.
+- <strong>Modified Arcsinh</strong> — для звёзд, отдельно от фона (см. <a href="#b-13-5">B-13.5</a>).</p>
+<p><code class="mark mark-note">✎</code> Больше двух-трёх проходов GHS почти всегда означают, что вы боретесь с шумом растяжением. Правильный ответ — больше кадров или мягче растяжение.</p>
+<h3 class="block-h" id="b-12-5"><a class="blk-code" href="#b-12-5">B-12.5</a><span class="blk-title">Цветность звёзд: откуда берётся и как не потерять</span></h3><p class="first-para">Цвет звезды на снимке — это соотношение сигналов R:G:B от одного источника. Пока хотя бы один канал не упёрся в потолок, соотношение сохраняется, и цвет можно вытянуть обработкой; как только все три на максимуме, пиксель белый, и возвращать уже нечего. Яркие ядра насыщаются за секунды: на f/1.8 двух-трёх секунд хватает, чтобы выгорела Вега или Сириус.</p>
+<p>Отсюда три набора вместо одного:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Набор</th>
+<th>Выдержка</th>
+<th>ISO</th>
+<th>Кадров</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Длинный (Млечный Путь, туманность)</td>
+<td><strong>6 с</strong> (как C1)</td>
+<td><strong>1600–2000</strong></td>
+<td>40–100</td>
+<td>сигнал фона и слабых деталей</td>
+</tr>
+<tr>
+<td>Короткий (цвет звёзд)</td>
+<td>1–2 с</td>
+<td>400–800</td>
+<td>40–80</td>
+<td>незакрытые ядра, честные ratios</td>
+</tr>
+<tr>
+<td>С диффузией (по желанию)</td>
+<td>2–4 с</td>
+<td>400–800</td>
+<td>10–20</td>
+<td>ореолы, слой поверх</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Длинный набор = тот же режим, что пресет C1 и таблица <a href="#b-2-1">B-2.1</a>: не 10 с. Десять секунд — мягкий предел, там ядра ярких звёзд уже выгорают сильнее, а овалы видны на 100 %.</li>
+<li>В коротком наборе ISO ниже: в RAW это прямой запас в светах. На ISO 1600 запас на два стопа меньше, чем на 400 при той же выдержке.</li>
+<li>Между наборами не меняются диафрагма, фокус и баланс белого; WB — фиксированный (как в <a href="#b-3-1">B-3.1</a>), не Auto.</li>
+<li>Кадров в коротком наборе много не ради фона, а чтобы ореолы и цвет не шумели: складывается он так же, как длинный, отдельным стеком.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> Клиппинг проверяется по каналам, а не по общей гистограмме: у оранжевых звёзд первым упирается красный, и тогда цвет уже недостоверен, хотя гистограмма выглядит нормально. В Siril — Statistics по каналу на коротком стеке; пикселей выше 0,98 должно быть доли процента.</p>
+<p><code class="mark mark-note">✎</code> Цвет живёт и в ореоле: у пересвеченной звезды по краю пятна сигнал падает ниже насыщения, и там оттенок сохраняется. Но вытягивать цвет из ореола — это компромисс; короткий набор честнее.</p>
+<p>Фильтры распушивания в этой схеме:</p>
+<ul>
+<li>Диффузия (Black Mist 1/4, White Pro 95 мм) размазывает свет звезды по площади: пик в пикселе падает на 1–2 стопа, ядро перестаёт клипаться, и цвет проступает в ореоле. Это защита светов на оптике, а не замена короткому набору.</li>
+<li>Круглая диффузия осесимметрична: её можно держать на всей серии и складывать — ореол при выравнивании не размазывается. Лучевой Star Line так нельзя, только один кадр (<a href="#b-7-2">B-7.2</a>).</li>
+<li>Фильтр поднимает чёрный и снижает контраст, поэтому длинный набор для туманности снимайте без него, а фильтрованный ставьте слоем поверх (<a href="#b-16-2">B-16.2</a>).</li>
+<li>Ореол складывается, а не усредняется: 10–20 кадров с фильтром уже дают плотное свечение, дальше растёт только пелена.</li>
+</ul>
+<p>⧉ Связано: <a href="#b-12-6">B-12.6</a> — как свести наборы; <a href="#b-2-3">B-2.3</a> — ISO и запас в светах; <a href="#b-13-5">B-13.5</a> — звёзды отдельным слоем.</p>
+<h3 class="block-h" id="b-12-6"><a class="blk-code" href="#b-12-6">B-12.6</a><span class="blk-title">HDR-сведение длинного и короткого наборов в Siril 1.4.5</span></h3><p class="first-para">Сразу важное: инструмент Image Processing → Composition → HDR Composition — это ветка 1.5 (<a href="https://siril.readthedocs.io/en/latest/processing/hdr.html">документация</a>), в 1.4.5 его нет. В стабильной версии есть три обхода: скрипт HDR_Blender.py, ручной PixelMath по порогу и связка StarNet + Star Recomposition.</p>
+<p>Подготовка одинаковая для всех трёх:</p>
+<ol>
+<li>Каждый набор калибруется и складывается отдельно: разные выдержки в одном стеке смешивать нельзя (<a href="#b-10-7">B-10.7</a>).</li>
+<li>Флэты общие, если объектив и диафрагма не менялись; дарки — под каждую выдержку и ISO.</li>
+<li>Стеки регистрируются друг относительно друга (global registration), опорный кадр берётся из длинного набора.</li>
+<li>Работать в 32-битном FITS и в линейных данных: сведение после растяжения ломает соотношение каналов и цвет звёзд.</li>
+</ol>
+<p><strong>Способ 1 — HDR_Blender.py.</strong> Официальный скрипт из списка Siril: берёт два-три изображения с разными выдержками и смешивает их по обратной дисперсии, то есть каждый пиксель собирается из того кадра, где он лучше exposed. Ничего считать руками не нужно, но результат стоит проверить на шов вокруг ярких звёзд.</p>
+<p><strong>Способ 2 — PixelMath по порогу.</strong> Та же математика, что для земли в <a href="#b-14-2">B-14.2</a>, но с более высоким порогом:</p>
+<pre><code>k = (t_L * ISO_L) / (t_S * ISO_S)
+iif(L &lt;= 0.5, L, iif(L &gt;= 0.9, S * k, L * (1 - (L - 0.5)/0.4) + (S * k) * ((L - 0.5)/0.4)))
+</code></pre>
+<ul>
+<li>k считается по выдержке и ISO, но проверяется по медиане на общем участке: реальные выдержки и пропускание фильтра отличаются от паспортных.</li>
+<li>Порог 0,9 — чуть ниже насыщения; ширина перехода 0,4 убирает кольцо вокруг ядра.</li>
+<li>Переходную зону подрезать и размыть на 3–5 px, иначе по краю яркой звезды видна ступенька.</li>
+</ul>
+<p><strong>Способ 3 — звёзды отдельно, без HDR-математики.</strong>
+1. На обоих стеках запустить StarNet с маской звёзд.
+2. Длинный starless растянуть как обычно, звёзды из короткого — мягко (Modified Arcsinh), чтобы не раздуть.
+3. Собрать в Star Recomposition (<a href="#b-13-5">B-13.5</a>): фон из длинного, звёзды из короткого.
+4. Цвет фона и звёзд свести одной установкой SPCC или одним WB, иначе звёзды уедут в другой оттенок.</p>
+<p><code class="mark mark-note">✎</code> Проверка шва: 200 % на самую яркую звезду. Кольцо или провал в центре — слишком высокий порог или заниженный k; звезда «двоится» по размеру — наборы сняты с разной диафрагмой или фокусом.</p>
+<p><code class="mark mark-note">✎</code> Короткий набор не обязан быть чистым по шуму: его задача — ядра и ореолы. Но клиппинга в нём быть не должно, иначе весь смысл теряется.</p>
+<p>⧉ Связано: <a href="#b-12-5">B-12.5</a> — сколько и как снимать; <a href="#b-10-7">B-10.7</a> — несколько сессий; <a href="#b-9-4">B-9.4</a> — отбраковка.</p>
+<hr/>
+<h2 id="sec-13">13. Звёзды: StarNet2 и уменьшение</h2>
+<h3 class="block-h" id="b-13-1"><a class="blk-code" href="#b-13-1">B-13.1</a><span class="blk-title">Разделение</span></h3><p class="first-para">Обработка → Обработка звёзд → Удаление звёзд (StarNet):
+- <strong>Pre-stretch linear image</strong> — включить (кадр ещё линейный);
+- <strong>Generate star mask</strong> — включить;
+- <strong>2x upsample</strong> — выключить, включать только при артефактах на мелких звёздах;
+- Stride 256 → Run.</p>
+<p>На выходе: <code>starless_*.fit</code> и <code>starmask_*.fit</code>.</p>
+<h3 class="block-h" id="b-13-2"><a class="blk-code" href="#b-13-2">B-13.2</a><span class="blk-title">Работа со starless</span></h3><p class="first-para">Дальше вся обработка — только на starless: GHS, насыщенность, CLAHE (предел наклона 1.5–2.0), шумоподавление. Звёзды не мешают тянуть пыль.</p>
+<h3 class="block-h" id="b-13-3"><a class="blk-code" href="#b-13-3">B-13.3</a><span class="blk-title">Три способа уменьшить звёзды</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Как</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Ослабление</td>
+<td>Pixel Math: <code>starless + 0.75 * starmask</code></td>
+<td>все звёзды тусклее на 25 %, диаметр не меняется</td>
+</tr>
+<tr>
+<td>B. Сжатие диаметра</td>
+<td>Curves на starmask: нижнюю треть вниз, правый верхний угол на месте</td>
+<td>ореолы уходят, ядра остаются точками</td>
+</tr>
+<tr>
+<td>C. Морфология</td>
+<td>Morphological Transformation → Erosion, ядро 3×3, Amount 0.3–0.4</td>
+<td>физически сжимает диск звезды на 1 пиксель</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отрицательного D в GHS не существует: D = ln(D+1) ≥ 0, поэтому «сжать» звёзды этим ползунком нельзя. Для сжатия работают кривые, HP или морфология — варианты B и C выше.</p>
+<h3 class="block-h" id="b-13-4"><a class="blk-code" href="#b-13-4">B-13.4</a><span class="blk-title">Возврат звёзд</span></h3><p class="first-para">Правильно — через Screen, а не сложением:</p>
+<pre><code>1 - (1 - starless) * (1 - starmask_reduced)
+</code></pre>
+<p>Эта формула не даёт звезде «прожечь» яркую туманность до 1.0, в отличие от простого <code>starless + starmask</code>.</p>
+<p><code class="mark mark-note">✎</code> Если планируете собирать в Photoshop — не возвращайте звёзды в Siril. Экспортируйте starless и starmask двумя 16-битными TIFF и работайте слоями (<a href="#sec-16">16</a>).</p>
+<p>⧉ Связано: <a href="#sec-16">16</a> — сборка слоями; <a href="#b-19-4">B-19.4</a> — если StarNet «съел» туманность.</p>
+<h3 class="block-h" id="b-13-5"><a class="blk-code" href="#b-13-5">B-13.5</a><span class="blk-title">Star Recomposition вместо ручного Screen</span></h3><p class="first-para">В Siril 1.4 есть отдельный инструмент для сборки: Image Processing → Star Processing → Star Recomposition. Он открывается в простом режиме и даёт по две ручки на каждую сторону (<a href="https://siril.readthedocs.io/en/stable/processing/stars/star-recomp.html">документация</a>).</p>
+<ul>
+<li>Слева — беззвёздное изображение, растянутое GHS: фактор, локальная интенсивность, точка симметрии, чёрная точка.</li>
+<li>Справа — маска звёзд, растянутая modified arcsinh: фактор и защита светов.</li>
+<li>Нажмите «Apply» на нужной стороне, чтобы применить растяжение и продолжить итеративно.</li>
+<li>Командной строки у инструмента нет: это чисто графический сценарий.</li>
+</ul>
+<p><code class="mark mark-note">✎</code> StarNet в Siril умеет сам сгенерировать маску звёзд (разница между исходным и starless) и по завершении открыть рекомпозицию — это быстрее, чем собирать вручную через Screen (<a href="https://siril.readthedocs.io/en/stable/processing/stars/starnet.html">документация StarNet</a>). Ручная формула из <a href="#b-13-4">B-13.4</a> остаётся на случай, когда нужен точный контроль или работа идёт в Photoshop.</p>
+<hr/>
+<h2 id="sec-14">14. Земля: HDR-склейка</h2>
+<h3 class="block-h" id="b-14-1"><a class="blk-code" href="#b-14-1">B-14.1</a><span class="blk-title">Два инструмента, две ниши</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Siril (Pixel Math)</th>
+<th>Photoshop (Blend If)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Точность</td>
+<td>32-бит, линейно, математически строго</td>
+<td>16-бит, визуальный контроль</td>
+</tr>
+<tr>
+<td>Ореолы у фонарей</td>
+<td>жёсткая граница, трудно править вслепую</td>
+<td>мягкий переход, правится кистью</td>
+</tr>
+<tr>
+<td>Ветер, ветки, вода</td>
+<td>«призраки» от движущихся объектов</td>
+<td>маска решает локально</td>
+</tr>
+<tr>
+<td>Скорость</td>
+<td>формула = один клик</td>
+<td>4–5 действий</td>
+</tr>
+<tr>
+<td>Когда выбирать</td>
+<td>статичная сцена, один источник света</td>
+<td>несколько источников, движение, сумерки</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-14-2"><a class="blk-code" href="#b-14-2">B-14.2</a><span class="blk-title">Siril: коэффициент k и формула</span></h3><p class="first-para">1. Сложить две серии отдельно: <code>fg_long</code> (15–30 с, тени) и <code>fg_short</code> (1–2 с, света). Без выравнивания по звёздам.
+2. Вычислить k: медиана L / медиана S на одинаковом участке (правая кнопка → Статистика). Теоретически k = t_L / t_S, но медиана точнее.
+3. Pixel Math, две переменные:</p>
+<pre><code>iif(L &gt; 0.75, S * k, L)
+</code></pre>
+<p>Плавный вариант без ступенек:</p>
+<pre><code>iif(L &lt;= 0.5, L, iif(L &gt;= 0.85, S * k, L * (1 - (L - 0.5)/0.35) + (S * k) * ((L - 0.5)/0.35)))
+</code></pre>
+<p><code class="mark mark-note">✎</code> Проверьте, что <code>S * k</code> не уходит выше 1.0 — иначе яркие ядра обрежутся. Если уходит, уменьшите k на 5–10 % или добавьте <code>min(S*k, 1)</code>.</p>
+<h3 class="block-h" id="b-14-3"><a class="blk-code" href="#b-14-3">B-14.3</a><span class="blk-title">Photoshop: Blend If по шагам</span></h3><p class="first-para">1. Нижний слой — <code>fg_long</code>, верхний — <code>fg_short</code>.
+2. Двойной клик по пустому месту справа от имени верхнего слоя → Layer Style.
+3. Внизу — <strong>Blend If → Underlying Layer</strong>.
+4. Чёрный ползунок вправо до 150–200: тени нижнего слоя «пробивают» верхний.
+5. <strong>Option</strong> + тянуть правую половину чёрного ползунка до 245–250, левую оставить на 120–160 — появляется широкая зона плавного перехода, ореолы вокруг фонарей исчезают.
+6. OK. Если короткая выдержка проступила на снегу — чёрная маска + белая мягкая кисть только по пересветам.</p>
+<p><code class="mark mark-note">✎</code> Auto-Align Layers перед началом, если штатив сдвинулся. Режим Auto обычно справляется.</p>
+<p>⧉ Связано: <a href="#sec-15">15</a> — сведение с небом; <a href="#b-9-1">B-9.1</a> — почему гибрид.</p>
+<hr/>
+<h2 id="sec-15">15. Сведение неба и земли</h2>
+<h3 class="block-h" id="b-15-1"><a class="blk-code" href="#b-15-1">B-15.1</a><span class="blk-title">Порядок слоёв и масштаб</span></h3><p class="first-para">Нижний — земля (<code>fg_final</code>), верхний — небо (<code>sky_final</code>).</p>
+<p><code class="mark mark-note">✎</code> После регистрации с SIP масштаб неба по краям может отличаться от земли на 1–2 %, плюс по краям есть чёрные полосы. Поставьте небу режим <strong>Difference</strong> или прозрачность 50 %, подгоните масштаб/сдвиг, верните Normal.</p>
+<h3 class="block-h" id="b-15-2"><a class="blk-code" href="#b-15-2">B-15.2</a><span class="blk-title">Маска по синему каналу</span></h3><p class="first-para">Ручная кисть по горизонту даёт свечение вокруг веток. Лучше так:
+1. Каналы → посмотреть R/G/B слоя земли, выбрать самый контрастный.
+2. Дублировать канал → Levels → развести ползунки так, чтобы земля стала 0, небо 255, а веточки сохранились.
+3. Cmd+клик по каналу → выделение → на слое неба Add Layer Mask.
+4. Остатки подчистить кистью.</p>
+<h3 class="block-h" id="b-15-3"><a class="blk-code" href="#b-15-3">B-15.3</a><span class="blk-title">Три финальных штриха</span></h3><p class="first-para">1. <strong>Кайма:</strong> к маске применить Minimum 0.5–1.5 px (или сжать кривыми) — убирает светлую обводку вокруг крыш и скал.
+2. <strong>Дымка:</strong> мягкой кистью 10–15 % пройтись по маске вдоль самой линии горизонта — сквозь низ неба начнёт проступать реальная дымка с земли. Это и есть «секрет реализма».
+3. <strong>Цвет:</strong> общий корректирующий слой Color Balance поверх обоих слоёв — тени земли и небо должны жить в одной световой среде.</p>
+<h3 class="block-h" id="b-15-4"><a class="blk-code" href="#b-15-4">B-15.4</a><span class="blk-title">Засветка у горизонта (24 мм)</span></h3><p class="first-para">1. В Siril — RBF с точками в верхней и средней части кадра, 3–4 точки по краям нижней трети, сглаживание 0.6–0.7.
+2. После сборки — Curves с обтравочной маской только на небо, линейный градиент снизу вверх на 20 % высоты: притемнить полосу и подтянуть синий канал.
+3. Если засветка зелёная (ртутные/LED) — SCNR.</p>
+<p>⧉ Связано: <a href="#sec-14">14</a> — подготовка земли; <a href="#sec-16">16</a> — слои звёзд; <a href="#b-19-5">B-19.5</a> — если видна граница.</p>
+<hr/>
+<h2 id="sec-16">16. Слои со звёздами и фильтрами</h2>
+<h3 class="block-h" id="b-16-1"><a class="blk-code" href="#b-16-1">B-16.1</a><span class="blk-title">Кадр с фильтром как отдельный слой</span></h3><p class="first-para">1. Проявить одиночный RAW с фильтром в Lightroom/Capture One с тем же WB и коррекцией виньетирования.
+2. Положить самым верхним слоем.
+3. Режим <strong>Difference</strong>, Cmd+T — сдвигать/вращать, пока центры ярких звёзд не станут абсолютно чёрными (это и есть совпадение до пикселя).
+4. Вернуть режим <strong>Lighten</strong>.</p>
+<h3 class="block-h" id="b-16-2"><a class="blk-code" href="#b-16-2">B-16.2</a><span class="blk-title">Убрать «молочную пелену»</span></h3><p class="first-para">Диффузионный фильтр поднимает фон. Cmd+L на слое: тянуть чёрный ползунок вправо, пока серая пелена на тёмном небе не исчезнет, а вокруг ярких звёзд останутся только цветные ореолы. Средний ползунок чуть влево — ореолы ярче.</p>
+<h3 class="block-h" id="b-16-3"><a class="blk-code" href="#b-16-3">B-16.3</a><span class="blk-title">Защита земли</span></h3><p class="first-para">Option + перетащить маску со слоя земли на слой с фильтром → Cmd+I (инвертировать). Теперь фильтр работает строго по небу. Непрозрачность слоя — 50–80 %.</p>
+<p><code class="mark mark-note">✎</code> Если фильтр даёт кресты на искрах снега (<a href="#b-7-4">B-7.4</a>), маска решает это в один приём: оставьте лучи только на небе.</p>
+<p>⧉ Связано: <a href="#sec-7">7</a> — съёмка с фильтром; <a href="#sec-17">17</a> — финал.</p>
+<hr/>
+<h2 id="sec-17">17. Финал и экспорт</h2>
+<h3 class="block-h" id="b-17-1"><a class="blk-code" href="#b-17-1">B-17.1</a><span class="blk-title">Объединение и Camera Raw</span></h3><p class="first-para">1. Shift+Option+Cmd+E — объединённый слой поверх всех.
+2. Convert for Smart Filters.
+3. Filter → Camera Raw: Vibrance +10…+20, лёгкий Dehaze, линейный градиент на нижнюю часть переднего плана (притемнить, чтобы взгляд уходил к небу).
+4. Шумоподавление — только здесь, после стека: оно сработает максимально чисто.</p>
+<h3 class="block-h" id="b-17-2"><a class="blk-code" href="#b-17-2">B-17.2</a><span class="blk-title">Экспорт</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Куда</th>
+<th>Формат</th>
+<th>Настройки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дальнейшая обработка</td>
+<td>TIFF 16-bit, sRGB</td>
+<td>без сжатия</td>
+</tr>
+<tr>
+<td>Печать</td>
+<td>TIFF 16-bit, AdobeRGB</td>
+<td>300 dpi, без шарпа</td>
+</tr>
+<tr>
+<td>Веб / телефон</td>
+<td>JPEG, sRGB</td>
+<td>качество 90–95, шарп 0.3–0.5 px</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="mark mark-note">✎</code> Не сохраняйте 32-bit TIFF для Photoshop: в 32-битном режиме недоступны Camera Raw и часть корректирующих слоёв.</p>
+<h3 class="block-h" id="b-17-3"><a class="blk-code" href="#b-17-3">B-17.3</a><span class="blk-title">Чего в исходниках не было</span></h3><p class="first-para">Пробелы, которые стоит закрыть своей практикой: метаданные и авторство, экспорт для печати с полями, версия для соцсетей с другим кадрированием. Всё это — вне технической части, но именно оно превращает стек в публикацию.</p>
+<p>⧉ Связано: <a href="#sec-18">18</a> — чек-лист; <a href="#sec-20">20</a> — источники.</p>
+<hr/>
+<h2 id="sec-18">18. Чек-листы и тайминги</h2>
+<h3 class="block-h" id="b-18-1"><a class="blk-code" href="#b-18-1">B-18.1</a><span class="blk-title">Перед выездом</span></h3><p class="first-para">- [ ] Батареи заряжены, запасная в сумке
+- [ ] Карта отформатирована, места ≥ 64 ГБ
+- [ ] Пресеты C1–C3 проверены, Auto update = Disable
+- [ ] Формат RAW (не C-RAW), шумодавы OFF
+- [ ] Фонарь красный, скотч, грелка от росы
+- [ ] Фильтры: 67 мм на резьбу (оба объектива) и накладной 95 мм
+- [ ] Пульт, CR2032 запасная
+- [ ] План: время, азимут, высота объекта (PhotoPills)</p>
+<h3 class="block-h" id="b-18-2"><a class="blk-code" href="#b-18-2">B-18.2</a><span class="blk-title">На месте, по шагам</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Время</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>Штатив, груз, горизонт по уровню</td>
+</tr>
+<tr>
+<td>0:05</td>
+<td>Пресет, ISO, диафрагма, выдержка</td>
+</tr>
+<tr>
+<td>0:08</td>
+<td>Фокус 15×, скотч</td>
+</tr>
+<tr>
+<td>0:12</td>
+<td>Пробный кадр, гистограмма 25–35 %</td>
+</tr>
+<tr>
+<td>0:15</td>
+<td>Серия (см. таблицу ниже)</td>
+</tr>
+<tr>
+<td>+7 мин</td>
+<td>Флэты</td>
+</tr>
+<tr>
+<td>+5 мин</td>
+<td>Дарки, если нужны</td>
+</tr>
+<tr>
+<td>+3 мин</td>
+<td>Контрольный просмотр 2–3 кадров на камере</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Кадров</th>
+<th>Выдержка</th>
+<th>Интервал</th>
+<th>Итого</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 24 мм</td>
+<td>50</td>
+<td>6 с</td>
+<td>8 с</td>
+<td>~7 мин</td>
+</tr>
+<tr>
+<td>B · треки</td>
+<td>60–120</td>
+<td>20 с</td>
+<td>22 с</td>
+<td>20–45 мин</td>
+</tr>
+<tr>
+<td>C · 100 мм</td>
+<td>80</td>
+<td>2 с</td>
+<td>4 с</td>
+<td>~5,5 мин</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-18-3"><a class="blk-code" href="#b-18-3">B-18.3</a><span class="blk-title">Дома</span></h3><p class="first-para">- [ ] Слить RAW на диск, проверить целостность
+- [ ] Отбраковать: облака, смаз, самолёты
+- [ ] Калибровка и стек в Siril
+- [ ] Сохранить <code>sky_stack.fit</code> и <code>result.tif</code> до обработки
+- [ ] Удалить папку <code>process/</code> после экспорта TIFF</p>
+<p>⧉ Связано: <a href="#sec-6">6</a> — сценарии; <a href="#sec-10">10</a> — обработка.</p>
+<hr/>
+<h2 id="sec-19">19. Если что-то пошло не так</h2>
+<h3 class="block-h" id="b-19-1"><a class="blk-code" href="#b-19-1">B-19.1</a><span class="blk-title">Таблица симптомов</span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Звёзды вытянуты по углам, в центре точки</td>
+<td>кома/астигматизм 24 мм на f/1.4</td>
+<td>f/1.8–2.0, кроп краёв</td>
+</tr>
+<tr>
+<td>Звёзды вытянуты по всему полю одинаково</td>
+<td>выдержка длиннее рабочей / ближе к мягкому NPF</td>
+<td>сократить до рабочей из <a href="#b-2-1">B-2.1</a>; для 100 % просмотра — к строгому пределу</td>
+</tr>
+<tr>
+<td>Звёзды «двоятся» в стеке</td>
+<td>сбой регистрации, облака в части кадров</td>
+<td>отбраковать, Match stars in selection</td>
+</tr>
+<tr>
+<td>Земля смазана в стеке неба</td>
+<td>регистрация по звёздам повернула кадр</td>
+<td>землю складывать отдельно (<a href="#b-10-6">B-10.6</a>)</td>
+</tr>
+<tr>
+<td>Цветные «червячки» по фону</td>
+<td>walking noise, нет дизеринга</td>
+<td>больше кадров, сдвиг камеры между сериями; для треков — дарки</td>
+</tr>
+<tr>
+<td>Полосы (banding)</td>
+<td>неверный bias, высокий ISO</td>
+<td><code>=2048</code>, проверить статистику дарка</td>
+</tr>
+<tr>
+<td>Углы после калибровки светлее центра</td>
+<td>флэт пересвечен или без bias</td>
+<td>Max &lt; 60000, bias вычесть</td>
+</tr>
+<tr>
+<td>Фон зелёный</td>
+<td>городское освещение</td>
+<td>SCNR</td>
+</tr>
+<tr>
+<td>Ядро Млечного Пути «пережжено»</td>
+<td>GHS без HP</td>
+<td>HP, два мягких прохода</td>
+</tr>
+<tr>
+<td>Вокруг деревьев светлая кайма</td>
+<td>маска без сжатия</td>
+<td>Minimum 0.5–1.5 px на маске</td>
+</tr>
+<tr>
+<td>Видна граница неба и земли</td>
+<td>нет дымки на стыке</td>
+<td>кисть 10–15 % по маске (<a href="#b-15-3">B-15.3</a>)</td>
+</tr>
+<tr>
+<td>Лучи «веером», двоятся</td>
+<td>фильтр снят на всю серию</td>
+<td>только одиночный кадр (<a href="#b-7-2">B-7.2</a>)</td>
+</tr>
+<tr>
+<td>Кресты на снегу и искрах</td>
+<td>лучевой фильтр поймал блики</td>
+<td>маска только на небо</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="block-h" id="b-19-2"><a class="blk-code" href="#b-19-2">B-19.2</a><span class="blk-title">Если Siril вообще не видит звёзды</span></h3><p class="first-para">1. Dynamic PSF → подобрать порог до 20+ звёзд.
+2. Проверить, что bias не вычтен дважды (фон не должен быть в нулях).
+3. Убедиться, что кадры не смазаны сильнее 4–5 пикселей.</p>
+<h3 class="block-h" id="b-19-3"><a class="blk-code" href="#b-19-3">B-19.3</a><span class="blk-title">Если результат «серый и плоский»</span></h3><p class="first-para">Скорее всего растяжение сделано в Photoshop на линейном файле. Вернитесь в Siril: GHS два прохода, потом уже Photoshop для цвета.</p>
+<h3 class="block-h" id="b-19-4"><a class="blk-code" href="#b-19-4">B-19.4</a><span class="blk-title">Если StarNet «съел» туманность</span></h3><p class="first-para">Уменьшите агрессивность (2x upsample off уже стоит), проверьте, что маска звёзд не содержит диффузных областей. Как крайний вариант — вернуть звёзды не полностью, а на 60–70 % через Screen.</p>
+<h3 class="block-h" id="b-19-5"><a class="blk-code" href="#b-19-5">B-19.5</a><span class="blk-title">Если стык неба и земли всё равно виден</span></h3><p class="first-para">Проверьте три вещи по порядку: масштаб неба (Difference-подгонка), кайма маски (Minimum), дымка (кисть по горизонту). В 90 % случаев виновата кайма.</p>
+<p>⧉ Связано: <a href="#sec-15">15</a>, <a href="#b-16-2">B-16.2</a>.</p>
+<h3 class="block-h" id="b-19-6"><a class="blk-code" href="#b-19-6">B-19.6</a><span class="blk-title">Метрики: как понять, что стек удался</span></h3><p class="first-para">Числа спасают от спора «кажется, стало лучше».</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что мерить</th>
+<th>Где</th>
+<th>Ориентир</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FWHM одиночного кадра</td>
+<td>Siril, анализ звёзд</td>
+<td>база для сравнения, зависит от фокуса и атмосферы</td>
+</tr>
+<tr>
+<td>FWHM после сложения</td>
+<td>там же</td>
+<td>не хуже среднего одиночного</td>
+</tr>
+<tr>
+<td>Эксцентриситет</td>
+<td>там же</td>
+<td>1,0 — круглая звезда, выше 1,3 — смаз или кома</td>
+</tr>
+<tr>
+<td>Шум фона (sigma)</td>
+<td>статистика по чистому участку</td>
+<td>после N кадров ≈ sigma одиночного / √N</td>
+</tr>
+<tr>
+<td>Число звёзд</td>
+<td>подсчёт после сложения</td>
+<td>если слабые пропали — перетянуто или клиппинг</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Если FWHM после стека хуже среднего одиночного — проблема в регистрации или в смазе между кадрами, а не в обработке.</li>
+<li>Если шум после стека не падает как √N — часть кадров была с облаками или фон «плыл», и клиппинг выбросил слишком много.</li>
+<li>Если звёзды стали круглее, но их меньше — вы перетянули ядра; вернитесь на шаг назад, к GHS.</li>
+</ul>
+<hr/>
+<h2 id="sec-20">20. Приложения</h2>
+<h3 class="block-h" id="b-20-1"><a class="blk-code" href="#b-20-1">B-20.1</a><span class="blk-title">Глоссарий</span></h3><p class="first-para">- <strong>Стек</strong> — результат сложения серии; <strong>стек неба / стек земли</strong> — два независимых стека одной сцены.
+- <strong>Лайты</strong> — кадры объекта; <strong>дарки</strong> — с крышкой, та же выдержка; <strong>флэты</strong> — ровный белый экран; <strong>bias</strong> — минимальная выдержка с крышкой.
+- <strong>Bias синтетический</strong> — константа <code>=2048</code> вместо серии кадров.
+- <strong>NPF</strong> — правило максимальной выдержки без смаза звёзд; <strong>строгий</strong> (k=1) — точки на 100 %, <strong>мягкий</strong> (k≈2) — лёгкий овал допустим.
+- <strong>GHS</strong> — обобщённое гиперболическое растяжение, основной инструмент тональной компрессии.
+- <strong>Starless / starmask</strong> — изображение без звёзд и маска звёзд после StarNet.
+- <strong>SIP</strong> — модель дисторсии объектива при регистрации.
+- <strong>Blend If</strong> — условное наложение слоёв по яркости в Photoshop.</p>
+<h3 class="block-h" id="b-20-2"><a class="blk-code" href="#b-20-2">B-20.2</a><span class="blk-title">Источники, по которым сверялись числа</span></h3>
+<ul>
+<li>Siril 1.4.5: https://siril.org/download/2026-10-28-siril-1-4-5/</li>
+<li>Siril, синтетический bias: https://siril.org/tutorials/synthetic-biases/</li>
+<li>Siril, калибровка: https://siril.readthedocs.io/en/stable/preprocessing/calibration.html</li>
+<li>Siril, регистрация: https://siril.readthedocs.io/en/stable/preprocessing/registration.html</li>
+<li>Siril, сложение: https://siril.readthedocs.io/en/stable/preprocessing/stacking.html</li>
+<li>Siril, GHS: https://siril.org/tutorials/ghs/</li>
+<li>Siril, PixelMath: https://siril.org/tutorials/pixelmath/</li>
+<li>Siril, скрипты: https://siril.readthedocs.io/en/stable/scripts/Script-files.html</li>
+<li>Canon R6 Mark II, спецификации: https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0100.html</li>
+<li>Canon RF 24mm F1.4L VCM, спецификации: https://www.canon-europe.com/lenses/rf-24mm-f1-4l-vcm/specifications/</li>
+<li>Canon RF 100mm F2.8L Macro IS USM, спецификации: https://www.usa.canon.com/support/p/rf100mm-f2-8-l-macro-is-usm</li>
+<li>Canon R6 Mark II, затвор и ISO: https://www.canon-europe.com/cameras/eos-r6-mark-ii/specifications/</li>
+<li>Шум считывания R6 II (второе усиление на ISO 400): https://alpereninyeri.com/araclar/noise-testi/camera/canon-eos-r6-mark-ii-efcs</li>
+<li>Правило NPF (Frédéric Michaud / SAH): https://sahavre.fr/wp/regle-npf-rule/</li>
+<li>Калькулятор NPF: https://lensfinder.org/en/tools/npf-rule-calculator</li>
+<li>Таблица NPF по камерам: https://themilkywaytonight.com/learn/npf-rule-calculator.html</li>
+<li>ISO-инвариантность и read noise (обзор PTP): https://isoinvariance.com/appendix/ptp</li>
+<li>Питание через USB-C: https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0040.html</li>
+<li>Павербанки и питание: https://cam.start.canon/en/H001/supplement_0100.html</li>
+<li>Siril, мозаики: https://siril.org/tutorials/mosaics/</li>
+<li>Siril, деконволюция: https://siril.readthedocs.io/en/stable/processing/deconvolution.html</li>
+<li>Siril, Star Recomposition: https://siril.readthedocs.io/en/stable/processing/stars/star-recomp.html</li>
+<li>Siril, StarNet и маска звёзд: https://siril.readthedocs.io/en/stable/processing/stars/starnet.html</li>
+<li>Siril 1.5, HDR Composition (в 1.4.5 отсутствует): https://siril.readthedocs.io/en/latest/processing/hdr.html</li>
+<li>Siril, список Python-скриптов (HDR_Blender.py): https://siril.readthedocs.io/en/stable/scripts/python-scripts-list.html</li>
+<li>Siril, сборки для macOS: https://siril.org/siril_versions.json</li>
+<li>Цвет звёзд и насыщение ядер: https://astropix.com/html/processing/starcolr.html</li>
+<li>Цвет в ореолах пересвеченных звёзд: https://www.astropix.com/books/BGAIP/chapter1/108.html</li>
+<li>Короткие выдержки для цвета ярких звёзд: https://docstellar.com/en/defauts/star-saturation-clipped</li>
+<li>HDR-сведение короткого и длинного наборов: https://skyandtelescope.org/astronomy-resources/astrophotography-tips/star-power-stellar-images-with-pixinsight/</li>
+<li>Диффузионный фильтр: размер и цвет ореола: https://www.astrosurf.com/lorenzi/articles/diffusion.htm</li>
+<li>Фильтрованный кадр слоем поверх стека: https://amazingsky.net/2013/10/05/the-princess-stars/</li>
+<li>Kenko PRO1D PROSOFTON Clear: https://kenkoglobal.com/product/pro1d_prosofton_clear/</li>
+</ul>
+<h3 class="block-h" id="b-20-3"><a class="blk-code" href="#b-20-3">B-20.3</a><span class="blk-title">Открытые вопросы</span></h3><p class="first-para">1. Значение bias на вашем экземпляре (проверить статистикой дарка).
+2. Сенсор в SPCC для R6 II.
+3. Реальная семантика интервалометра (проверить по EXIF).
+4. Потери света на бутерброде фильтров.
+5. Процедура спаривания JJC BTR-C1 по бумажной инструкции.</p>
+<h3 class="block-h" id="b-20-4"><a class="blk-code" href="#b-20-4">B-20.4</a><span class="blk-title">Индекс блоков</span></h3>
+<ul>
+<li><strong>0</strong> — <a href="#b-0-1">B-0.1</a> легенда · <a href="#b-0-2">B-0.2</a> ссылки · <a href="#b-0-3">B-0.3</a> маршруты</li>
+<li><strong>1</strong> — <a href="#b-1-1">B-1.1</a> камера · <a href="#b-1-2">B-1.2</a> объективы · <a href="#b-1-3">B-1.3</a> 100 мм · <a href="#b-1-4">B-1.4</a> фильтры и пульт · <a href="#b-1-5">B-1.5</a> чего не хватает · <a href="#b-1-6">B-1.6</a> питание · <a href="#b-1-7">B-1.7</a> роса</li>
+<li><strong>2</strong> — <a href="#b-2-1">B-2.1</a> NPF · <a href="#b-2-2">B-2.2</a> диафрагма · <a href="#b-2-3">B-2.3</a> ISO · <a href="#b-2-4">B-2.4</a> число кадров</li>
+<li><strong>3</strong> — <a href="#b-3-1">B-3.1</a> базовые настройки · <a href="#b-3-2">B-3.2</a> пресеты · <a href="#b-3-3">B-3.3</a> сохранение · <a href="#b-3-4">B-3.4</a> интервалометр · <a href="#b-3-5">B-3.5</a> пульт</li>
+<li><strong>4</strong> — <a href="#b-4-1">B-4.1</a> алгоритм · <a href="#b-4-2">B-4.2</a> фиксация · <a href="#b-4-3">B-4.3</a> peaking</li>
+<li><strong>5</strong> — <a href="#b-5-1">B-5.1</a> приложения · <a href="#b-5-2">B-5.2</a> сезоны · <a href="#b-5-3">B-5.3</a> Луна · <a href="#b-5-4">B-5.4</a> окна темноты · <a href="#b-5-5">B-5.5</a> место и безопасность</li>
+<li><strong>6</strong> — <a href="#b-6-1">B-6.1</a> Млечный Путь · <a href="#b-6-2">B-6.2</a> треки · <a href="#b-6-3">B-6.3</a> 100 мм · <a href="#b-6-4">B-6.4</a> после серии · <a href="#b-6-5">B-6.5</a> арифметика треков · <a href="#b-6-6">B-6.6</a> панорама · <a href="#b-6-7">B-6.7</a> таймлапс</li>
+<li><strong>7</strong> — <a href="#b-7-1">B-7.1</a> типы · <a href="#b-7-2">B-7.2</a> один кадр · <a href="#b-7-3">B-7.3</a> бутерброд · <a href="#b-7-4">B-7.4</a> экспозиция</li>
+<li><strong>8</strong> — <a href="#b-8-1">B-8.1</a> таблица · <a href="#b-8-2">B-8.2</a> дарки · <a href="#b-8-3">B-8.3</a> bias · <a href="#b-8-4">B-8.4</a> флэты · <a href="#b-8-5">B-8.5</a> библиотека</li>
+<li><strong>9</strong> — <a href="#b-9-1">B-9.1</a> выбор инструмента · <a href="#b-9-2">B-9.2</a> файлы · <a href="#b-9-3">B-9.3</a> порядок · <a href="#b-9-4">B-9.4</a> отбраковка</li>
+<li><strong>10</strong> — <a href="#b-10-1">B-10.1</a> старт · <a href="#b-10-2">B-10.2</a> конвертация · <a href="#b-10-3">B-10.3</a> калибровка · <a href="#b-10-4">B-10.4</a> регистрация · <a href="#b-10-5">B-10.5</a> небо · <a href="#b-10-6">B-10.6</a> земля · <a href="#b-10-7">B-10.7</a> несколько ночей · <a href="#b-10-8">B-10.8</a> drizzle · <a href="#b-10-9">B-10.9</a> файлы и диск</li>
+<li><strong>11</strong> — <a href="#b-11-1">B-11.1</a> фон · <a href="#b-11-2">B-11.2</a> SPCC · <a href="#b-11-3">B-11.3</a> зелёный шум · <a href="#b-11-4">B-11.4</a> деконволюция · <a href="#b-11-5">B-11.5</a> проверка фона</li>
+<li><strong>12</strong> — <a href="#b-12-1">B-12.1</a> GHS · <a href="#b-12-2">B-12.2</a> HDR · <a href="#b-12-3">B-12.3</a> без скриптов · <a href="#b-12-4">B-12.4</a> выбор растяжения · <a href="#b-12-5">B-12.5</a> цвет звёзд · <a href="#b-12-6">B-12.6</a> HDR-сведение</li>
+<li><strong>13</strong> — <a href="#b-13-1">B-13.1</a> StarNet · <a href="#b-13-2">B-13.2</a> starless · <a href="#b-13-3">B-13.3</a> уменьшение · <a href="#b-13-4">B-13.4</a> возврат · <a href="#b-13-5">B-13.5</a> Star Recomposition</li>
+<li><strong>14</strong> — <a href="#b-14-1">B-14.1</a> выбор · <a href="#b-14-2">B-14.2</a> Pixel Math · <a href="#b-14-3">B-14.3</a> Blend If</li>
+<li><strong>15</strong> — <a href="#b-15-1">B-15.1</a> слои · <a href="#b-15-2">B-15.2</a> маска · <a href="#b-15-3">B-15.3</a> штрихи · <a href="#b-15-4">B-15.4</a> засветка</li>
+<li><strong>16</strong> — <a href="#b-16-1">B-16.1</a> слой фильтра · <a href="#b-16-2">B-16.2</a> пелена · <a href="#b-16-3">B-16.3</a> земля</li>
+<li><strong>17</strong> — <a href="#b-17-1">B-17.1</a> Camera Raw · <a href="#b-17-2">B-17.2</a> экспорт · <a href="#b-17-3">B-17.3</a> публикация</li>
+<li><strong>18</strong> — <a href="#b-18-1">B-18.1</a> выезд · <a href="#b-18-2">B-18.2</a> на месте · <a href="#b-18-3">B-18.3</a> дома</li>
+<li><strong>19</strong> — <a href="#b-19-1">B-19.1</a> симптомы · <a href="#b-19-2">B-19.2</a> нет звёзд · <a href="#b-19-3">B-19.3</a> плоско · <a href="#b-19-4">B-19.4</a> StarNet · <a href="#b-19-5">B-19.5</a> стык · <a href="#b-19-6">B-19.6</a> метрики</li>
+<li><strong>20</strong> — <a href="#b-20-1">B-20.1</a> глоссарий · <a href="#b-20-2">B-20.2</a> источники · <a href="#b-20-3">B-20.3</a> открытые вопросы · <a href="#b-20-4">B-20.4</a> индекс</li>
+</ul>
+<p>⧉ Полный разбор ошибок и противоречий — в файле <a href="audit.html">Аудит источников и структура гайда.md</a>.</p>
+  </article>
+  <footer class="doc-foot">
+    <p>Гайд собран из ИИ-заметок, проверен по документации Canon и Siril, числа пересчитаны под Canon EOS R6 Mark II.</p>
+    <p class="foot-links"><a href="index.html">Гайд</a> · <a href="audit.html">Аудит источников</a></p>
+  </footer>
+</main>
+
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+<script src="assets/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
